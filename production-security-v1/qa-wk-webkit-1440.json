@@ -1,0 +1,19 @@
+{
+ "br": "webkit",
+ "w": 1440,
+ "R": {
+  "/": {
+   "err": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('n1-header "
+  },
+  "/reklam-yonetimi": {
+   "header": false,
+   "footer": false,
+   "h1": "REKLAMYÖNETİMİ."
+  },
+  "/iletisim": {
+   "err": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('n1-global-"
+  }
+ },
+ "errs": [],
+ "miss": []
+}

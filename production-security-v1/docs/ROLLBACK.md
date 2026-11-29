@@ -1,8 +1,6 @@
-# ROLLBACK — Production geçişi geri dönüşü
+# ROLLBACK — Production (Worker) geri dönüşü
 
-Her satır bağımsız. Production'a geçtikten sonra sorun olursa, Wix'te ilgili Custom Element Server URL'sini (ve ana sayfada özniteliklerini) aşağıdaki **mevcut canlı (V2.2)** değerlere geri alıp Yayınla.
-
-## 1. Server URL geri dönüşü (canlı V2.2 = bugün çalışan)
+## 1. Worker → canlı V2.2 (bugün çalışan jsDelivr)
 | Sayfa / Öğe | Tag | Geri dönüş Server URL |
 |---|---|---|
 | Ana Sayfa | `n1-site-v1` | `https://cdn.jsdelivr.net/gh/1ndigitalmedia-design/1n-ronin-assets@f661795b75a011f8e882930df64a20f60a863cba/wix-global-shell-v1/sites/home/n1-site-wix-v662.js` |
@@ -17,19 +15,31 @@ Her satır bağımsız. Production'a geçtikten sonra sorun olursa, Wix'te ilgil
 | Markalar | `n1-markalar-v11` | `https://cdn.jsdelivr.net/gh/1ndigitalmedia-design/1n-ronin-assets@f661795b75a011f8e882930df64a20f60a863cba/wix-global-shell-v1/sites/pages/wix-markalar-v14/n1-markalar-v14.js` |
 | Yasal (5) | 5 etiket | `https://cdn.jsdelivr.net/gh/1ndigitalmedia-design/1n-ronin-assets@2a124f910dd62638eaa85c8456b8435b17c28d2a/wix-global-shell-v1/sites/pages/wix-yasal-sayfalar-v5/n1-yasal-sayfalar-v5.js` |
 | Kariyer (3) | 3 etiket | `https://cdn.jsdelivr.net/gh/1ndigitalmedia-design/1n-ronin-assets@2a124f910dd62638eaa85c8456b8435b17c28d2a/wix-global-shell-v1/pages/n1-career-v4.js` |
-| Bağımsız Header/Footer/WhatsApp | 3 etiket | `https://cdn.jsdelivr.net/gh/1ndigitalmedia-design/1n-ronin-assets@2a124f910dd62638eaa85c8456b8435b17c28d2a/wix-global-shell-v1/n1-global-shell-v1-2.js` |
+| Bağımsız (3) | 3 etiket | `https://cdn.jsdelivr.net/gh/1ndigitalmedia-design/1n-ronin-assets@2a124f910dd62638eaa85c8456b8435b17c28d2a/wix-global-shell-v1/n1-global-shell-v1-2.js` |
 
-## 2. Ana sayfa öznitelik geri dönüşü
-| Öznitelik | Geri dönüş değeri |
+Ana sayfa öznitelikleri: `assets-base`=`https://cdn.jsdelivr.net/gh/1ndigitalmedia-design/1n-ronin-assets@f142fafe5acee6797404d3e08e43d4c634161e3f/wix-full-v1/aktarim-medya/`, `ronin-base`=`https://cdn.jsdelivr.net/gh/1ndigitalmedia-design/1n-ronin-assets@dbd9df187804498a8d5e873ed49c7db5fc0ac06c/wix-v647/media/`.
+
+## 2. Private sonrası geri dönüş (jsDelivr çalışmaz)
+Depo Private olunca eski jsDelivr adresleri servis edilmez. Bu yüzden **ham V2.2 kopyası Worker'da** `https://1n-production-assets.app-309.workers.dev/rollback-v22/` tabanında tutulur. Geri dönüş Server URL'leri (Worker):
+
+| Sayfa / Öğe | Worker geri dönüş (ham V2.2) |
 |---|---|
-| `assets-base` | `https://cdn.jsdelivr.net/gh/1ndigitalmedia-design/1n-ronin-assets@f142fafe5acee6797404d3e08e43d4c634161e3f/wix-full-v1/aktarim-medya/` |
-| `ronin-base` | `https://cdn.jsdelivr.net/gh/1ndigitalmedia-design/1n-ronin-assets@dbd9df187804498a8d5e873ed49c7db5fc0ac06c/wix-v647/media/` |
+| Ana Sayfa | `https://1n-production-assets.app-309.workers.dev/rollback-v22/wix-global-shell-v1/sites/home/n1-site-wix-v662.js` |
+| Kreatif Prodüksiyon | `https://1n-production-assets.app-309.workers.dev/rollback-v22/wix-global-shell-v1/sites/pages/wix-kreatif-produksiyon-v27/n1-kreatif-produksiyon-v27.js` |
+| E-Ticaret Yönetimi | `https://1n-production-assets.app-309.workers.dev/rollback-v22/wix-global-shell-v1/sites/pages/wix-e-ticaret-yonetimi-v28/n1-e-ticaret-yonetimi-v28.js` |
+| Sosyal Medya | `https://1n-production-assets.app-309.workers.dev/rollback-v22/wix-global-shell-v1/sites/pages/wix-sosyal-medya-v31/n1-sosyal-medya-v31.js` |
+| Reklam Yönetimi | `https://1n-production-assets.app-309.workers.dev/rollback-v22/wix-global-shell-v1/sites/pages/wix-reklam-yonetimi-v27/n1-reklam-yonetimi-v27.js` |
+| UI/UX Tasarım | `https://1n-production-assets.app-309.workers.dev/rollback-v22/wix-global-shell-v1/sites/pages/wix-uiux-tasarim-v33/n1-uiux-tasarim-v33.js` |
+| Yapay Zekâ | `https://1n-production-assets.app-309.workers.dev/rollback-v22/wix-global-shell-v1/sites/pages/wix-yapay-zeka-v6/n1-yapay-zeka-v6.js` |
+| Uygulama Geliştirme | `https://1n-production-assets.app-309.workers.dev/rollback-v22/wix-global-shell-v1/sites/pages/wix-uygulama-gelistirme-v6/n1-uygulama-gelistirme-v6.js` |
+| Kısaca Biz | `https://1n-production-assets.app-309.workers.dev/rollback-v22/wix-global-shell-v1/sites/pages/wix-kisaca-biz-v4/n1-kisaca-biz-v4.js` |
+| Markalar | `https://1n-production-assets.app-309.workers.dev/rollback-v22/wix-global-shell-v1/sites/pages/wix-markalar-v14/n1-markalar-v14.js` |
+| Bağımsız (3) | `https://1n-production-assets.app-309.workers.dev/rollback-v22/wix-global-shell-v1/n1-global-shell-v1-2.js` |
+| Kariyer (3) | `https://1n-production-assets.app-309.workers.dev/rollback-v22/wix-global-shell-v1/pages/n1-career-v4.js` |
 
-## 3. Kritik: eski Public depo Private yapıldıktan SONRA geri dönüş
-Private'tan sonra geri dönüş **yalnız eski Public jsDelivr adreslerinin çalışacağı varsayımına dayanamaz** (Private repo jsDelivr'den servis edilmez). Bu yüzden:
-- **Eski çalışan V2.2 sürümünün bir kopyası Production CDN'de de tutulur** (ayrı bir sürüm klasörü, örn. `/rollback-v22/`), ham/değiştirilmemiş hâliyle. Geri dönüş bu Production kopyasına yapılır.
-- Alternatif: depo Private yapılmadan önce, V2.2 anlık görüntüsü ayrı bir **arşiv deposuna** (bkz. `BACKUP_AND_ARCHIVE.md`) ve Production CDN'e yüklenir.
-- Private geçişi **yalnız** bu çift geri-dönüş yolu doğrulandıktan ve sizin açık onayınızdan sonra yapılır.
+Ana sayfa öznitelikleri (Worker geri dönüş): `assets-base`=`https://1n-production-assets.app-309.workers.dev/rollback-v22/wix-full-v1/aktarim-medya/`, `ronin-base`=`https://1n-production-assets.app-309.workers.dev/rollback-v22/wix-v647/media/`.
 
-## 4. Önceki sürümler (depoda, silinmedi)
-V2.1: `wix-global-shell-v1/n1-global-shell-v1-1.js` @`f661795`. V2: `@144d964`. V1.4: `@36a24d3`. Tam kurtarma dalı: `sitewide-mobile-fix-20261126` @`f97db8e`.
+`rollback-v22` paketi **minify/obfuscate edilmemiş** ham V2.2 koddur (davranış birebir aynı), yalnız adresleri Worker'a yazılmıştır. ZIP'te `rollback-v22/…` olarak gelir.
+
+## 3. Yedek
+`scripts/backup.sh` (git bundle, geri yükleme doğrulandı). Private geçişi yalnız bu + Worker rollback-v22 doğrulandıktan ve **açık onayınızdan** sonra.

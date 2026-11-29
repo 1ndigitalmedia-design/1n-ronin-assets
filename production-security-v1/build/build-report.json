@@ -1,6 +1,6 @@
 {
  "release": "test",
- "prodBase": "http://127.0.0.1:8799",
+ "prodBase": "http://127.0.0.1:8799/v1",
  "obfuscation": true,
  "errors": 0,
  "leaks": 0,
@@ -9,7 +9,7 @@
  "media": 61,
  "mediaBytes": 25624854,
  "totalBefore": 2024101,
- "totalAfter": 1609831,
+ "totalAfter": 1609746,
  "pct": 20,
  "report": [
   {
@@ -22,37 +22,37 @@
   {
    "rel": "wix-full-v1/modules/js/onizleme.js",
    "before": 959,
-   "after": 1577,
-   "pct": -64,
-   "tag": "minify+obf (+456B gzip)"
+   "after": 1540,
+   "pct": -61,
+   "tag": "minify+obf (+450B gzip)"
   },
   {
    "rel": "wix-full-v1/modules/n1-about-v644.js",
    "before": 5010,
-   "after": 4255,
-   "pct": 15,
-   "tag": "minify+obf (+748B gzip)"
+   "after": 4354,
+   "pct": 13,
+   "tag": "minify+obf (+761B gzip)"
   },
   {
    "rel": "wix-full-v1/modules/n1-brands-v625.js",
    "before": 7458,
-   "after": 6034,
-   "pct": 19,
-   "tag": "minify+obf (+985B gzip)"
+   "after": 5969,
+   "pct": 20,
+   "tag": "minify+obf (+974B gzip)"
   },
   {
    "rel": "wix-full-v1/modules/n1-contact-cta-v644.js",
    "before": 5208,
-   "after": 4773,
-   "pct": 8,
-   "tag": "minify+obf (+751B gzip)"
+   "after": 4762,
+   "pct": 9,
+   "tag": "minify+obf (+749B gzip)"
   },
   {
    "rel": "wix-full-v1/modules/n1-ecosystem-v647-wix.js",
    "before": 16512,
-   "after": 13964,
-   "pct": 15,
-   "tag": "minify+obf (+1721B gzip)"
+   "after": 13804,
+   "pct": 16,
+   "tag": "minify+obf (+1723B gzip)"
   },
   {
    "rel": "wix-full-v1/modules/n1-floating-controls-v632.js",
@@ -64,30 +64,30 @@
   {
    "rel": "wix-full-v1/modules/n1-footer-v646.js",
    "before": 5381,
-   "after": 4772,
-   "pct": 11,
-   "tag": "minify+obf (+783B gzip)"
+   "after": 4943,
+   "pct": 8,
+   "tag": "minify+obf (+849B gzip)"
   },
   {
    "rel": "wix-full-v1/modules/n1-gads-v643.js",
    "before": 1676,
-   "after": 2009,
-   "pct": -20,
-   "tag": "minify+obf (+487B gzip)"
+   "after": 1970,
+   "pct": -18,
+   "tag": "minify+obf (+462B gzip)"
   },
   {
    "rel": "wix-full-v1/modules/n1-links-v646.js",
    "before": 2999,
-   "after": 2694,
-   "pct": 10,
-   "tag": "minify+obf (+475B gzip)"
+   "after": 2807,
+   "pct": 6,
+   "tag": "minify+obf (+514B gzip)"
   },
   {
    "rel": "wix-full-v1/modules/n1-partners-v617.js",
    "before": 3994,
-   "after": 3722,
-   "pct": 7,
-   "tag": "minify+obf (+655B gzip)"
+   "after": 3756,
+   "pct": 6,
+   "tag": "minify+obf (+652B gzip)"
   },
   {
    "rel": "wix-full-v1/modules/n1-samurai-video-v621.js",
@@ -99,30 +99,30 @@
   {
    "rel": "wix-full-v1/modules/n1-sectors-v630.js",
    "before": 6064,
-   "after": 5117,
-   "pct": 16,
-   "tag": "minify+obf (+853B gzip)"
+   "after": 5235,
+   "pct": 14,
+   "tag": "minify+obf (+885B gzip)"
   },
   {
    "rel": "wix-full-v1/modules/n1-service-links-v644.js",
    "before": 728,
-   "after": 1139,
-   "pct": -56,
-   "tag": "minify+obf (+410B gzip)"
+   "after": 1093,
+   "pct": -50,
+   "tag": "minify+obf (+384B gzip)"
   },
   {
    "rel": "wix-full-v1/modules/n1-showreel-v628.js",
    "before": 27526,
-   "after": 21767,
+   "after": 21635,
    "pct": 21,
-   "tag": "minify+obf (+2423B gzip)"
+   "tag": "minify+obf (+2297B gzip)"
   },
   {
    "rel": "wix-full-v1/modules/n1-stats-v632.js",
    "before": 4783,
-   "after": 4376,
-   "pct": 9,
-   "tag": "minify+obf (+757B gzip)"
+   "after": 4537,
+   "pct": 5,
+   "tag": "minify+obf (+796B gzip)"
   },
   {
    "rel": "wix-full-v1/modules/ronin-hero-v67.js",
@@ -141,14 +141,14 @@
   {
    "rel": "wix-global-shell-v1/modules/n1-header-v14.js",
    "before": 33120,
-   "after": 28908,
+   "after": 28920,
    "pct": 13,
    "tag": "minify (perf-kritik: obf yok)"
   },
   {
    "rel": "wix-global-shell-v1/modules/n1-header-v15.js",
    "before": 39108,
-   "after": 34640,
+   "after": 34652,
    "pct": 11,
    "tag": "minify (perf-kritik: obf yok)"
   },
@@ -162,28 +162,28 @@
   {
    "rel": "wix-global-shell-v1/n1-global-shell-v1-1.js",
    "before": 17121,
-   "after": 12747,
+   "after": 12706,
    "pct": 26,
    "tag": "minify (perf-kritik: obf yok)"
   },
   {
    "rel": "wix-global-shell-v1/n1-global-shell-v1-2.js",
    "before": 17190,
-   "after": 12747,
+   "after": 12706,
    "pct": 26,
    "tag": "minify (perf-kritik: obf yok)"
   },
   {
    "rel": "wix-global-shell-v1/pages/n1-career-v4.js",
    "before": 34077,
-   "after": 25623,
+   "after": 25582,
    "pct": 25,
    "tag": "minify (perf-kritik: obf yok)"
   },
   {
    "rel": "wix-global-shell-v1/site/n1-site-markup-v16.js",
    "before": 39254,
-   "after": 36938,
+   "after": 36950,
    "pct": 6,
    "tag": "minify (perf-kritik: obf yok)"
   },
@@ -197,77 +197,77 @@
   {
    "rel": "wix-global-shell-v1/sites/home/n1-site-wix-v663.js",
    "before": 58328,
-   "after": 23532,
+   "after": 23565,
    "pct": 60,
    "tag": "minify (perf-kritik: obf yok)"
   },
   {
    "rel": "wix-global-shell-v1/sites/pages/wix-e-ticaret-yonetimi-v29/n1-e-ticaret-yonetimi-v29.js",
    "before": 100550,
-   "after": 74833,
+   "after": 74795,
    "pct": 26,
    "tag": "minify (perf-kritik: obf yok)"
   },
   {
    "rel": "wix-global-shell-v1/sites/pages/wix-kisaca-biz-v5/n1-kisaca-biz-v5.js",
    "before": 62261,
-   "after": 46138,
+   "after": 46097,
    "pct": 26,
    "tag": "minify (perf-kritik: obf yok)"
   },
   {
    "rel": "wix-global-shell-v1/sites/pages/wix-kreatif-produksiyon-v28/n1-kreatif-produksiyon-v28.js",
    "before": 110937,
-   "after": 84459,
+   "after": 84421,
    "pct": 24,
    "tag": "minify (perf-kritik: obf yok)"
   },
   {
    "rel": "wix-global-shell-v1/sites/pages/wix-markalar-v15/n1-markalar-v15.js",
    "before": 238546,
-   "after": 216089,
+   "after": 216048,
    "pct": 9,
    "tag": "minify (perf-kritik: obf yok)"
   },
   {
    "rel": "wix-global-shell-v1/sites/pages/wix-reklam-yonetimi-v28/n1-reklam-yonetimi-v28.js",
    "before": 113966,
-   "after": 89337,
+   "after": 89299,
    "pct": 22,
    "tag": "minify (perf-kritik: obf yok)"
   },
   {
    "rel": "wix-global-shell-v1/sites/pages/wix-sosyal-medya-v32/n1-sosyal-medya-v32.js",
    "before": 103320,
-   "after": 77238,
+   "after": 77200,
    "pct": 25,
    "tag": "minify (perf-kritik: obf yok)"
   },
   {
    "rel": "wix-global-shell-v1/sites/pages/wix-uiux-tasarim-v34/n1-uiux-tasarim-v34.js",
    "before": 136314,
-   "after": 109098,
+   "after": 109060,
    "pct": 20,
    "tag": "minify (perf-kritik: obf yok)"
   },
   {
    "rel": "wix-global-shell-v1/sites/pages/wix-uygulama-gelistirme-v7/n1-uygulama-gelistirme-v7.js",
    "before": 189770,
-   "after": 155145,
+   "after": 155107,
    "pct": 18,
    "tag": "minify (perf-kritik: obf yok)"
   },
   {
    "rel": "wix-global-shell-v1/sites/pages/wix-yapay-zeka-v7/n1-yapay-zeka-v7.js",
    "before": 116411,
-   "after": 92316,
+   "after": 92278,
    "pct": 21,
    "tag": "minify (perf-kritik: obf yok)"
   },
   {
    "rel": "wix-global-shell-v1/sites/pages/wix-yasal-sayfalar-v5/n1-yasal-sayfalar-v5.js",
    "before": 114629,
-   "after": 94020,
+   "after": 93979,
    "pct": 18,
    "tag": "minify (perf-kritik: obf yok)"
   },
@@ -281,16 +281,16 @@
   {
    "rel": "wix-home-v656/modules/n1-home-m5.js",
    "before": 26054,
-   "after": 22261,
-   "pct": 15,
-   "tag": "minify+obf (+2376B gzip)"
+   "after": 22363,
+   "pct": 14,
+   "tag": "minify+obf (+2375B gzip)"
   },
   {
    "rel": "wix-home-v656/modules/n1-m5-build.js",
    "before": 23475,
-   "after": 23023,
+   "after": 23073,
    "pct": 2,
-   "tag": "minify+obf (+1537B gzip)"
+   "tag": "minify+obf (+1673B gzip)"
   },
   {
    "rel": "wix-markalar-v1/n1-markalar-data-v1.js",

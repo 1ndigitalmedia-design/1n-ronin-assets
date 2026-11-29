@@ -3,10 +3,10 @@
 // node parity.js <chromium|webkit> <width>
 process.on('unhandledRejection',()=>{});
 const pw=require('/opt/node-tools/node_modules/playwright'); const fs=require('fs'); const pathm=require('path');
-const B='https://www.reklam1n.com'; const DIST='/home/user/1n-ronin-assets/production-security-v1/dist/v1';
+const B='https://www.reklam1n.com'; const DIST='/home/user/1n-ronin-assets/production-security-v1/dist/test';
 const [,,BR='chromium',WS='1440']=process.argv; const W=+WS; const MOB=W<=1024;
 const GH=/^https:\/\/cdn\.jsdelivr\.net\/gh\/1ndigitalmedia-design\/1n-ronin-assets@[0-9a-f]+\/(.+?)(\?.*)?$/;
-const PROD=/^https:\/\/assets\.reklam1n\.com\/v1\/(.+?)(\?.*)?$/;
+const PROD=/^http:\/\/127\.0\.0\.1:8799\/v1\/(?:[0-9a-f]{7,40}\/)?(.+?)(\?.*)?$/;  // Worker benzetimi: /v1/ + opsiyonel <sha>/ soyulur
 const MIME={'.js':'application/javascript; charset=utf-8','.css':'text/css','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.mp4':'video/mp4','.bin':'application/octet-stream','.svg':'image/svg+xml'};
 const IGN=/googleadservices|doubleclick|Cross-origin|Failed to fetch|Load failed|ChunkLoad|notifyEventToEditorApp|Fetch API|Transition|net::ERR|the server responded/i;
 function serve(route,rel){const fp=pathm.join(DIST,rel);if(!fs.existsSync(fp))return route.fulfill({status:404,body:'missing '+rel});
@@ -15,7 +15,7 @@ function serve(route,rel){const fp=pathm.join(DIST,rel);if(!fs.existsSync(fp))re
  const ctx=await b.newContext(MOB?{viewport:{width:W,height:844},deviceScaleFactor:2,hasTouch:true,isMobile:BR==='chromium'}:{viewport:{width:W,height:900}});
  const miss=new Set();
  await ctx.route(/cdn\.jsdelivr\.net\/gh\/1ndigitalmedia-design\/1n-ronin-assets@/,route=>{const m=route.request().url().match(GH);if(!m)return route.continue().catch(()=>{});const rel=m[1];if(!fs.existsSync(pathm.join(DIST,rel)))miss.add(rel);return serve(route,rel).catch(()=>{});});
- await ctx.route(/assets\.reklam1n\.com\/v1\//,route=>{const m=route.request().url().match(PROD);if(!m)return route.continue().catch(()=>{});const rel=m[1];if(!fs.existsSync(pathm.join(DIST,rel)))miss.add(rel);return serve(route,rel).catch(()=>{});});
+ await ctx.route(/127\.0\.0\.1:8799\/v1\//,route=>{const m=route.request().url().match(PROD);if(!m)return route.continue().catch(()=>{});const rel=m[1];if(!fs.existsSync(pathm.join(DIST,rel)))miss.add(rel);return serve(route,rel).catch(()=>{});});
  const pg=await ctx.newPage();const errs=[];pg.on('pageerror',e=>{if(!IGN.test(e.message))errs.push(e.message.slice(0,120));});
  const R={};
  async function go(path){await pg.goto(B+path,{waitUntil:'commit',timeout:60000});await pg.waitForTimeout(MOB?12000:9000);}

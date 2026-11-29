@@ -14,3 +14,9 @@ dist/v1/**/aktarim-medya/**
 # güvenlik denetimi — Public depoya konmaz (§20); özel çalışma ortamında tutulur
 security/
 docs/SECURITY_AUDIT.md
+# Worker build çıktıları ve R2 ZIP (yeniden üretilebilir; git'e konmaz)
+dist/rollback-v22/**/*.mp4
+dist/rollback-v22/**/*.bin
+dist/rollback-v22/**/media/**
+dist/rollback-v22/**/aktarim-medya/**
+package/*.zip
