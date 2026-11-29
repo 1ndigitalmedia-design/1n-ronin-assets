@@ -1,0 +1,415 @@
+{
+ "release": "test",
+ "prodBase": "http://127.0.0.1:8799",
+ "obfuscation": true,
+ "errors": 0,
+ "leaks": 0,
+ "js": 42,
+ "css": 15,
+ "media": 61,
+ "mediaBytes": 25624854,
+ "totalBefore": 2024101,
+ "totalAfter": 1609831,
+ "pct": 20,
+ "report": [
+  {
+   "rel": "wix-full-v1/modules/js/gsap-vault-mit-v629.js",
+   "before": 20679,
+   "after": 9220,
+   "pct": 55,
+   "tag": "minify (kütüphane)"
+  },
+  {
+   "rel": "wix-full-v1/modules/js/onizleme.js",
+   "before": 959,
+   "after": 1577,
+   "pct": -64,
+   "tag": "minify+obf (+456B gzip)"
+  },
+  {
+   "rel": "wix-full-v1/modules/n1-about-v644.js",
+   "before": 5010,
+   "after": 4255,
+   "pct": 15,
+   "tag": "minify+obf (+748B gzip)"
+  },
+  {
+   "rel": "wix-full-v1/modules/n1-brands-v625.js",
+   "before": 7458,
+   "after": 6034,
+   "pct": 19,
+   "tag": "minify+obf (+985B gzip)"
+  },
+  {
+   "rel": "wix-full-v1/modules/n1-contact-cta-v644.js",
+   "before": 5208,
+   "after": 4773,
+   "pct": 8,
+   "tag": "minify+obf (+751B gzip)"
+  },
+  {
+   "rel": "wix-full-v1/modules/n1-ecosystem-v647-wix.js",
+   "before": 16512,
+   "after": 13964,
+   "pct": 15,
+   "tag": "minify+obf (+1721B gzip)"
+  },
+  {
+   "rel": "wix-full-v1/modules/n1-floating-controls-v632.js",
+   "before": 16986,
+   "after": 11821,
+   "pct": 30,
+   "tag": "minify (perf-kritik: obf yok)"
+  },
+  {
+   "rel": "wix-full-v1/modules/n1-footer-v646.js",
+   "before": 5381,
+   "after": 4772,
+   "pct": 11,
+   "tag": "minify+obf (+783B gzip)"
+  },
+  {
+   "rel": "wix-full-v1/modules/n1-gads-v643.js",
+   "before": 1676,
+   "after": 2009,
+   "pct": -20,
+   "tag": "minify+obf (+487B gzip)"
+  },
+  {
+   "rel": "wix-full-v1/modules/n1-links-v646.js",
+   "before": 2999,
+   "after": 2694,
+   "pct": 10,
+   "tag": "minify+obf (+475B gzip)"
+  },
+  {
+   "rel": "wix-full-v1/modules/n1-partners-v617.js",
+   "before": 3994,
+   "after": 3722,
+   "pct": 7,
+   "tag": "minify+obf (+655B gzip)"
+  },
+  {
+   "rel": "wix-full-v1/modules/n1-samurai-video-v621.js",
+   "before": 6663,
+   "after": 3485,
+   "pct": 48,
+   "tag": "minify (perf-kritik: obf yok)"
+  },
+  {
+   "rel": "wix-full-v1/modules/n1-sectors-v630.js",
+   "before": 6064,
+   "after": 5117,
+   "pct": 16,
+   "tag": "minify+obf (+853B gzip)"
+  },
+  {
+   "rel": "wix-full-v1/modules/n1-service-links-v644.js",
+   "before": 728,
+   "after": 1139,
+   "pct": -56,
+   "tag": "minify+obf (+410B gzip)"
+  },
+  {
+   "rel": "wix-full-v1/modules/n1-showreel-v628.js",
+   "before": 27526,
+   "after": 21767,
+   "pct": 21,
+   "tag": "minify+obf (+2423B gzip)"
+  },
+  {
+   "rel": "wix-full-v1/modules/n1-stats-v632.js",
+   "before": 4783,
+   "after": 4376,
+   "pct": 9,
+   "tag": "minify+obf (+757B gzip)"
+  },
+  {
+   "rel": "wix-full-v1/modules/ronin-hero-v67.js",
+   "before": 30658,
+   "after": 22702,
+   "pct": 26,
+   "tag": "minify (perf-kritik: obf yok)"
+  },
+  {
+   "rel": "wix-full-v1/modules/ronin-type-v613.js",
+   "before": 7187,
+   "after": 5185,
+   "pct": 28,
+   "tag": "minify (perf-kritik: obf yok)"
+  },
+  {
+   "rel": "wix-global-shell-v1/modules/n1-header-v14.js",
+   "before": 33120,
+   "after": 28908,
+   "pct": 13,
+   "tag": "minify (perf-kritik: obf yok)"
+  },
+  {
+   "rel": "wix-global-shell-v1/modules/n1-header-v15.js",
+   "before": 39108,
+   "after": 34640,
+   "pct": 11,
+   "tag": "minify (perf-kritik: obf yok)"
+  },
+  {
+   "rel": "wix-global-shell-v1/modules/n1-header-v16.js",
+   "before": 31369,
+   "after": 27635,
+   "pct": 12,
+   "tag": "minify (perf-kritik: obf yok)"
+  },
+  {
+   "rel": "wix-global-shell-v1/n1-global-shell-v1-1.js",
+   "before": 17121,
+   "after": 12747,
+   "pct": 26,
+   "tag": "minify (perf-kritik: obf yok)"
+  },
+  {
+   "rel": "wix-global-shell-v1/n1-global-shell-v1-2.js",
+   "before": 17190,
+   "after": 12747,
+   "pct": 26,
+   "tag": "minify (perf-kritik: obf yok)"
+  },
+  {
+   "rel": "wix-global-shell-v1/pages/n1-career-v4.js",
+   "before": 34077,
+   "after": 25623,
+   "pct": 25,
+   "tag": "minify (perf-kritik: obf yok)"
+  },
+  {
+   "rel": "wix-global-shell-v1/site/n1-site-markup-v16.js",
+   "before": 39254,
+   "after": 36938,
+   "pct": 6,
+   "tag": "minify (perf-kritik: obf yok)"
+  },
+  {
+   "rel": "wix-global-shell-v1/site/n1-site-markup-v17.js",
+   "before": 38094,
+   "after": 36202,
+   "pct": 5,
+   "tag": "minify (perf-kritik: obf yok)"
+  },
+  {
+   "rel": "wix-global-shell-v1/sites/home/n1-site-wix-v663.js",
+   "before": 58328,
+   "after": 23532,
+   "pct": 60,
+   "tag": "minify (perf-kritik: obf yok)"
+  },
+  {
+   "rel": "wix-global-shell-v1/sites/pages/wix-e-ticaret-yonetimi-v29/n1-e-ticaret-yonetimi-v29.js",
+   "before": 100550,
+   "after": 74833,
+   "pct": 26,
+   "tag": "minify (perf-kritik: obf yok)"
+  },
+  {
+   "rel": "wix-global-shell-v1/sites/pages/wix-kisaca-biz-v5/n1-kisaca-biz-v5.js",
+   "before": 62261,
+   "after": 46138,
+   "pct": 26,
+   "tag": "minify (perf-kritik: obf yok)"
+  },
+  {
+   "rel": "wix-global-shell-v1/sites/pages/wix-kreatif-produksiyon-v28/n1-kreatif-produksiyon-v28.js",
+   "before": 110937,
+   "after": 84459,
+   "pct": 24,
+   "tag": "minify (perf-kritik: obf yok)"
+  },
+  {
+   "rel": "wix-global-shell-v1/sites/pages/wix-markalar-v15/n1-markalar-v15.js",
+   "before": 238546,
+   "after": 216089,
+   "pct": 9,
+   "tag": "minify (perf-kritik: obf yok)"
+  },
+  {
+   "rel": "wix-global-shell-v1/sites/pages/wix-reklam-yonetimi-v28/n1-reklam-yonetimi-v28.js",
+   "before": 113966,
+   "after": 89337,
+   "pct": 22,
+   "tag": "minify (perf-kritik: obf yok)"
+  },
+  {
+   "rel": "wix-global-shell-v1/sites/pages/wix-sosyal-medya-v32/n1-sosyal-medya-v32.js",
+   "before": 103320,
+   "after": 77238,
+   "pct": 25,
+   "tag": "minify (perf-kritik: obf yok)"
+  },
+  {
+   "rel": "wix-global-shell-v1/sites/pages/wix-uiux-tasarim-v34/n1-uiux-tasarim-v34.js",
+   "before": 136314,
+   "after": 109098,
+   "pct": 20,
+   "tag": "minify (perf-kritik: obf yok)"
+  },
+  {
+   "rel": "wix-global-shell-v1/sites/pages/wix-uygulama-gelistirme-v7/n1-uygulama-gelistirme-v7.js",
+   "before": 189770,
+   "after": 155145,
+   "pct": 18,
+   "tag": "minify (perf-kritik: obf yok)"
+  },
+  {
+   "rel": "wix-global-shell-v1/sites/pages/wix-yapay-zeka-v7/n1-yapay-zeka-v7.js",
+   "before": 116411,
+   "after": 92316,
+   "pct": 21,
+   "tag": "minify (perf-kritik: obf yok)"
+  },
+  {
+   "rel": "wix-global-shell-v1/sites/pages/wix-yasal-sayfalar-v5/n1-yasal-sayfalar-v5.js",
+   "before": 114629,
+   "after": 94020,
+   "pct": 18,
+   "tag": "minify (perf-kritik: obf yok)"
+  },
+  {
+   "rel": "wix-global-stability-v13/n1-menu-close-v13.js",
+   "before": 5598,
+   "after": 4289,
+   "pct": 23,
+   "tag": "minify (perf-kritik: obf yok)"
+  },
+  {
+   "rel": "wix-home-v656/modules/n1-home-m5.js",
+   "before": 26054,
+   "after": 22261,
+   "pct": 15,
+   "tag": "minify+obf (+2376B gzip)"
+  },
+  {
+   "rel": "wix-home-v656/modules/n1-m5-build.js",
+   "before": 23475,
+   "after": 23023,
+   "pct": 2,
+   "tag": "minify+obf (+1537B gzip)"
+  },
+  {
+   "rel": "wix-markalar-v1/n1-markalar-data-v1.js",
+   "before": 28312,
+   "after": 17978,
+   "pct": 37,
+   "tag": "minify (perf-kritik: obf yok)"
+  },
+  {
+   "rel": "wix-mobile-performance-v14/home/n1-video-m5-v14.js",
+   "before": 29035,
+   "after": 17201,
+   "pct": 41,
+   "tag": "minify (perf-kritik: obf yok)"
+  },
+  {
+   "rel": "wix-full-v1/modules/n1-about-v635.css",
+   "before": 3748,
+   "after": 2625,
+   "pct": 30,
+   "tag": "css-min"
+  },
+  {
+   "rel": "wix-full-v1/modules/n1-brands-v625.css",
+   "before": 6675,
+   "after": 5002,
+   "pct": 25,
+   "tag": "css-min"
+  },
+  {
+   "rel": "wix-full-v1/modules/n1-contact-cta-v634.css",
+   "before": 4513,
+   "after": 3688,
+   "pct": 18,
+   "tag": "css-min"
+  },
+  {
+   "rel": "wix-full-v1/modules/n1-ecosystem-v647.css",
+   "before": 9087,
+   "after": 7804,
+   "pct": 14,
+   "tag": "css-min"
+  },
+  {
+   "rel": "wix-full-v1/modules/n1-footer-v636.css",
+   "before": 5333,
+   "after": 4271,
+   "pct": 20,
+   "tag": "css-min"
+  },
+  {
+   "rel": "wix-full-v1/modules/n1-gads-v643.css",
+   "before": 1891,
+   "after": 1247,
+   "pct": 34,
+   "tag": "css-min"
+  },
+  {
+   "rel": "wix-full-v1/modules/n1-partners-v617.css",
+   "before": 6331,
+   "after": 4782,
+   "pct": 24,
+   "tag": "css-min"
+  },
+  {
+   "rel": "wix-full-v1/modules/n1-samurai-video-v632.css",
+   "before": 2924,
+   "after": 1165,
+   "pct": 60,
+   "tag": "css-min"
+  },
+  {
+   "rel": "wix-full-v1/modules/n1-sectors-v630.css",
+   "before": 3929,
+   "after": 3242,
+   "pct": 17,
+   "tag": "css-min"
+  },
+  {
+   "rel": "wix-full-v1/modules/n1-showreel-v628.css",
+   "before": 11626,
+   "after": 8866,
+   "pct": 24,
+   "tag": "css-min"
+  },
+  {
+   "rel": "wix-full-v1/modules/n1-stats-v632.css",
+   "before": 2613,
+   "after": 2005,
+   "pct": 23,
+   "tag": "css-min"
+  },
+  {
+   "rel": "wix-full-v1/modules/n1-video-band-v633.css",
+   "before": 1213,
+   "after": 226,
+   "pct": 81,
+   "tag": "css-min"
+  },
+  {
+   "rel": "wix-full-v1/site/n1-site-base-v1.css",
+   "before": 11546,
+   "after": 10470,
+   "pct": 9,
+   "tag": "css-min"
+  },
+  {
+   "rel": "wix-home-v656/site/n1-home-m5.css",
+   "before": 57865,
+   "after": 49157,
+   "pct": 15,
+   "tag": "css-min"
+  },
+  {
+   "rel": "wix-studyo-v1/site/n1-inner-responsive-v6.css",
+   "before": 17497,
+   "after": 14272,
+   "pct": 18,
+   "tag": "css-min"
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "br": "chromium",
+ "w": 1440,
+ "R": {
+  "/": {
+   "header": true,
+   "items": [
+    "Kısaca Biz",
+    "Hizmetler",
+    "Markalar",
+    "Akademi",
+    "İnsan Kaynakları",
+    "İletişim"
+   ],
+   "cards": [
+    "n1h-brandcard",
+    "n1h-a7card",
+    "n1h-a7card n1h-intelcard"
+   ],
+   "intel": "https://www.reklam1n.com/intelligence",
+   "plat": 0,
+   "ronin": [],
+   "cta": [
+    "/kisaca-biz"
+   ],
+   "footer": true
+  },
+  "/reklam-yonetimi": {
+   "header": true,
+   "footer": true,
+   "h1": "REKLAMYÖNETİMİ."
+  },
+  "/iletisim": {
+   "gh": true,
+   "gf": true,
+   "ver": "1.2.0",
+   "cta": false,
+   "cards": [
+    "n1h-brandcard",
+    "n1h-a7card",
+    "n1h-a7card n1h-intelcard"
+   ]
+  }
+ },
+ "errs": [],
+ "miss": []
+}

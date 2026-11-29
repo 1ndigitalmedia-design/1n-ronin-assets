@@ -1,0 +1,16 @@
+# bağımlılıklar (yeniden kurulabilir)
+node_modules/
+*/node_modules/
+# test build'i (dist/v1 ile aynı mantık)
+dist/test/
+# Production dist: kod+manifest tutulur; kopyalanan büyük medya (kaynakla özdeş, build ile üretilir) hariç
+dist/v1/**/*.mp4
+dist/v1/**/*.bin
+dist/v1/**/media/**
+dist/v1/**/aktarim-medya/**
+# geçici
+*.ndjson
+
+# güvenlik denetimi — Public depoya konmaz (§20); özel çalışma ortamında tutulur
+security/
+docs/SECURITY_AUDIT.md
