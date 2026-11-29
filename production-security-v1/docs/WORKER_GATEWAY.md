@@ -1,10 +1,17 @@
-# WORKER_GATEWAY — Cloudflare Worker + R2 Production Asset Gateway (V1.2 FINAL)
+# WORKER_GATEWAY — Cloudflare Worker + R2 Production Asset Gateway (V1.2.1 FINAL)
 
 Worker: `1n-production-assets` · `https://1n-production-assets.app-309.workers.dev` · R2 binding `ASSETS_BUCKET` → bucket `1n-production-assets` (Standard, EEUR) · **R2 Public Access KAPALI** (erişim yalnız Worker). DNS/nameserver değişmedi; `assets.reklam1n.com` kullanılmıyor.
 
 > Worker **henüz nihai Production değil.** Önce trafik kapasitesi, performans ve güvenilirlik doğrulanacak.
 
 Tek dosya Worker kodu: **`production-security-v1/worker/worker.js`** — doğrudan Cloudflare "Edit code" alanına yapıştırılabilir.
+
+**Kök sürüm doğrulaması:** `GET /` → `1N DIGITAL MEDIA | Production Asset Gateway V1.2.1` (düz metin, `no-store`).
+
+## V1.2.1 güvenlik düzeltmeleri (son bağımsız inceleme)
+- **FAIL-CLOSED manifest:** `<sürüm>/manifest.json` yok, okunamaz, geçersiz JSON ya da boş `files` ise — `manifest.json`'un kendisi hariç — **tüm erişim 404** ile reddedilir (uzantı kontrolüne düşülmez). Geçici R2 hatasında başarısızlık yalnız 10 sn önbelleklenir (hızlı toparlanma), başarı 300 sn.
+- **rollback-v22 `Cache-Control: no-store` + edge cache bypass:** geri dönüş kaynakları ne tarayıcı ne edge cache'ine yazılır. `ROLLBACK_ENABLED` kaldırıldığında **yeni ağ istekleri tamamen kapanır** (önbellekten servis riski yok).
+- **ALLOW_ORIGIN ↔ edge cache uyumu:** `ALLOW_ORIGIN` kısıtlıyken yanıt `Access-Control-Allow-Origin` istek origin'ini yansıtır + `Vary: Origin`; edge cache anahtarı **origin başına ayrılır** (`?o=<origin>`) → çapraz-origin sızıntısı yok. Varsayılan (`*`) origin'den bağımsız tek giriş.
 
 ## 1. Yol şeması
 ```
@@ -60,7 +67,7 @@ Canlı Worker'ınıza (`f98ee036`) bu ortamdan erişilemedi (workers.dev proxy e
 - R2 Class B okuma ücretsiz 10M/ay; immutable + edge cache ile origin okuma minimumda. Depolama ~54 MB (iki sürüm) < 10 GB. Egress $0. (Resmi oranlar bu ortamdan doğrulanamadı.)
 
 ## 11. Testler
-**Otomatik (bu ortamda, R2+cache shim ile Worker mantığı):** `tests/worker-test.mjs` → **34/34 geçti**: 200/MIME/CORS/ETag/nosniff/CORP/immutable, OPTIONS 204, HEAD, opsiyonel-sha, Range 206/suffix/açık-uçlu, 416+`*/size`, 304, If-Range, gizli/kötü-uzantı/traversal/ters-slash 404, manifest-dışı 404, rollback kapalı/açık, bilinmeyen sürüm 404, POST 405, edge cache yalnız tam GET.
+**Otomatik (bu ortamda, R2+cache shim ile Worker mantığı):** `tests/worker-test.mjs` → **48/48 geçti** (34 temel + 14 V1.2.1: fail-closed manifest yok/geçersiz/boş→404 & geçerli→200, rollback no-store & edge-cache yazılmaz, kök banner & HEAD, ALLOW_ORIGIN echo/Vary/origin-başına-cache): 200/MIME/CORS/ETag/nosniff/CORP/immutable, OPTIONS 204, HEAD, opsiyonel-sha, Range 206/suffix/açık-uçlu, 416+`*/size`, 304, If-Range, gizli/kötü-uzantı/traversal/ters-slash 404, manifest-dışı 404, rollback kapalı/açık, bilinmeyen sürüm 404, POST 405, edge cache yalnız tam GET.
 
 **Tarayıcı (Production paketi, worker-sim ile aynı kaynak):** `tests/wk-local.js` → **WebKit 1440+390 ve Chromium 1440+390 geçti**: sürüm 1.2.0, header+footer render, 6 menü başlığı, 3 kart (Başlangıca Dön·A7·1N Intelligence), Intelligence→/intelligence, **0 JS hatası**. (Madde 9: önceki WebKit masaüstü "takılması" `route.fulfill` ile canlı Wix sayfasına çapraz-kaynak script enjeksiyonunun WebKit CORS reddiydi — bir harness artefaktı; aynı kaynakta tekrarlı testlerle WebKit tam geçti. Zamanlama değildi.)
 

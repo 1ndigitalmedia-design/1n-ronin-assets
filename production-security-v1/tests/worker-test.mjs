@@ -90,4 +90,44 @@ await call(`${BASE}/v1/${P}`); ok(cacheStore.has(`${BASE}/v1/${P}`),'edge cache:
 const FRESH='wix-v647/media/ronin-Bd-v67-b.bin'; cacheStore.clear(); await call(`${BASE}/v1/${FRESH}`,{headers:{Range:'bytes=0-9'}}); ok(!cacheStore.has(`${BASE}/v1/${FRESH}`),'edge cache: Range yazılmadı'); await call(`${BASE}/v1/${FRESH}`,{method:'HEAD'}); ok(!cacheStore.has(`${BASE}/v1/${FRESH}`),'edge cache: HEAD yazılmadı');
 // 22) manifest.json kısa cache (immutable değil)
 r=await call(`${BASE}/v1/manifest.json`); ok(r.status===200&&!/immutable/.test(r.headers.get('cache-control')),'manifest kısa cache');
+
+// ===== V1.2.1 ek senaryolar =====
+// taze worker örneği (benzersiz import → taze manifestCache)
+async function freshWorker(){ const m=await import('../worker/worker.js?fresh='+Math.random()); return m.default; }
+function R2with(manifestBytesOrNull){ return { async head(k){ if(k.endsWith('/manifest.json')) return manifestBytesOrNull?{httpEtag:'"m"',size:manifestBytesOrNull.length}:null; return R2.head(k); },
+  async get(k,o){ if(k.endsWith('/manifest.json')) return manifestBytesOrNull?{body:manifestBytesOrNull,httpEtag:'"m"',size:manifestBytesOrNull.length,async text(){return manifestBytesOrNull.toString('utf8');}}:null; return R2.get(k,o); } }; }
+
+// 23) Kök banner
+{ const r=await call(`${BASE}/`); const t=await r.text(); ok(r.status===200&&t==='1N DIGITAL MEDIA | Production Asset Gateway V1.2.1','kök banner metni'); ok(/no-store/.test(r.headers.get('cache-control')||''),'banner no-store'); }
+{ const r=await call(`${BASE}/`,{method:'HEAD'}); ok(r.status===200&&(await r.arrayBuffer()).byteLength===0,'banner HEAD gövdesiz'); }
+
+// 24) rollback no-store + edge cache'e YAZILMAZ
+{ const envRB={ASSETS_BUCKET:R2,ROLLBACK_ENABLED:'1'}; cacheStore.clear();
+  const r=await call(`${BASE}/rollback-v22/${P}`,{},envRB); ok(r.status===200,'rollback açık 200');
+  ok((r.headers.get('cache-control')||'')==='no-store','rollback Cache-Control no-store');
+  ok(!cacheStore.has(`${BASE}/rollback-v22/${P}`)&&cacheStore.size===0,'rollback edge cache YAZILMADI'); }
+
+// 25) FAIL-CLOSED: manifest yok → varlık 404 (taze worker)
+{ const w=await freshWorker(); const env={ASSETS_BUCKET:R2with(null)};
+  const r=await w.fetch(new Request(`${BASE}/v1/${P}`),env,ctx); ok(r.status===404,'fail-closed: manifest yok → 404'); }
+// 26) FAIL-CLOSED: geçersiz JSON → 404
+{ const w=await freshWorker(); const env={ASSETS_BUCKET:R2with(Buffer.from('{bozuk json'))};
+  const r=await w.fetch(new Request(`${BASE}/v1/${P}`),env,ctx); ok(r.status===404,'fail-closed: geçersiz manifest → 404'); }
+// 27) FAIL-CLOSED: boş files → 404
+{ const w=await freshWorker(); const env={ASSETS_BUCKET:R2with(Buffer.from('{"files":{}}'))};
+  const r=await w.fetch(new Request(`${BASE}/v1/${P}`),env,ctx); ok(r.status===404,'fail-closed: boş manifest → 404'); }
+// 28) FAIL-CLOSED değilken (geçerli manifest) aynı varlık 200 — regresyon
+{ const w=await freshWorker(); const man=JSON.stringify({files:{[P]:{sha256:'x'}}}); const env={ASSETS_BUCKET:R2with(Buffer.from(man))};
+  const r=await w.fetch(new Request(`${BASE}/v1/${P}`),env,ctx); ok(r.status===200,'geçerli manifest → 200 (regresyon)'); }
+
+// 29) ALLOW_ORIGIN edge cache uyumu: origin başına ayrı cache + ACAO echo + Vary
+{ const w=await freshWorker(); const env={ASSETS_BUCKET:R2,ALLOW_ORIGIN:'https://www.reklam1n.com,https://reklam1n.com'};
+  const r1=await w.fetch(new Request(`${BASE}/v1/${P}`,{headers:{Origin:'https://www.reklam1n.com'}}),env,ctx);
+  ok(r1.headers.get('access-control-allow-origin')==='https://www.reklam1n.com','ALLOW_ORIGIN: izinli echo');
+  ok(/Origin/i.test(r1.headers.get('vary')||''),'ALLOW_ORIGIN: Vary Origin');
+  const r2=await w.fetch(new Request(`${BASE}/v1/${P}`,{headers:{Origin:'https://kotu.example'}}),env,ctx);
+  ok(r2.headers.get('access-control-allow-origin')==='https://www.reklam1n.com','ALLOW_ORIGIN: izinsiz → ilk izinli, yansıtmaz');
+  // iki origin iki ayrı cache girişi (anahtar ?o= ile)
+  ok(cacheStore.has(`${BASE}/v1/${P}?o=`+encodeURIComponent('https://www.reklam1n.com')),'ALLOW_ORIGIN: origin başına ayrı cache'); }
+
 console.log(`WORKER TEST: ${pass} geçti, ${fail} kaldı`); if(fail){console.log('KALDI:',F);process.exit(1);}
