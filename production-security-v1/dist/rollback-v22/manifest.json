@@ -1,7 +1,7 @@
 {
  "release": "rollback-v22",
  "prodBase": "https://1n-production-assets.app-309.workers.dev/rollback-v22",
- "builtAt": "2026-11-29T20:11:51.470Z",
+ "builtAt": "2026-11-29T20:39:10.391Z",
  "obfuscation": true,
  "files": {
   "wix-full-v1/modules/js/gsap-vault-mit-v629.js": {

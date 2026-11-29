@@ -1,7 +1,7 @@
 {
  "release": "v1",
  "prodBase": "https://1n-production-assets.app-309.workers.dev/v1",
- "builtAt": "2026-11-29T20:11:43.278Z",
+ "builtAt": "2026-11-29T20:39:02.369Z",
  "obfuscation": true,
  "files": {
   "wix-full-v1/modules/js/gsap-vault-mit-v629.js": {
@@ -12,39 +12,39 @@
    "tag": "minify (kütüphane)"
   },
   "wix-full-v1/modules/js/onizleme.js": {
-   "sha256": "d2aa98976c06b146faac1d82ed3613b5d99f41e7185aea4042383374a78e4791",
-   "raw": 1523,
-   "gzip": 888,
-   "brotli": 759,
-   "tag": "minify+obf (+444B gzip)"
+   "sha256": "7081b2787ecc66d2ad0ef7cc7a89c06e041887719c2281bbc5a6e6f331d9f0cb",
+   "raw": 1531,
+   "gzip": 900,
+   "brotli": 783,
+   "tag": "minify+obf (+456B gzip)"
   },
   "wix-full-v1/modules/n1-about-v644.js": {
-   "sha256": "c2cdc821103743db896fa57cf2f7950979a201e3b5a9b272e29fb4047c0c5d5c",
-   "raw": 4222,
-   "gzip": 1932,
-   "brotli": 1669,
-   "tag": "minify+obf (+720B gzip)"
+   "sha256": "ef88e950aab479413a06eda6e9498b31cf6ceced827b1d0a3de167fe3d22dcf9",
+   "raw": 4362,
+   "gzip": 2000,
+   "brotli": 1745,
+   "tag": "minify+obf (+788B gzip)"
   },
   "wix-full-v1/modules/n1-brands-v625.js": {
-   "sha256": "c92869861323a90c52f36aca6ee936cf1ad2a2e50b2d9f8b554686ab179bcae2",
-   "raw": 5906,
-   "gzip": 2642,
-   "brotli": 2289,
-   "tag": "minify+obf (+933B gzip)"
+   "sha256": "f011593619220246f4873601cc8f59a453f755495bfcfe02bd770691aaa7d1f5",
+   "raw": 5970,
+   "gzip": 2655,
+   "brotli": 2314,
+   "tag": "minify+obf (+944B gzip)"
   },
   "wix-full-v1/modules/n1-contact-cta-v644.js": {
-   "sha256": "cd2cec774e097bc8f0fe8caf0badcadc6304933345b2a98ad6dc1bd7b3e51adc",
-   "raw": 4913,
-   "gzip": 2109,
-   "brotli": 1833,
-   "tag": "minify+obf (+781B gzip)"
+   "sha256": "e88acc3a05e5af5ac1efbd113b38178fcb671ff00873c81c82f288ac43e6a1d2",
+   "raw": 4887,
+   "gzip": 2124,
+   "brotli": 1830,
+   "tag": "minify+obf (+795B gzip)"
   },
   "wix-full-v1/modules/n1-ecosystem-v647-wix.js": {
-   "sha256": "bfdd500467cc0f2ae48266572e244da514e50454f48d56eead8b09e9ff409654",
-   "raw": 14047,
-   "gzip": 5763,
-   "brotli": 5045,
-   "tag": "minify+obf (+1770B gzip)"
+   "sha256": "822a6e64954cfad32ed06f448912b4d14f4bf760b7d98d9b60ad402c22a2c691",
+   "raw": 13959,
+   "gzip": 5828,
+   "brotli": 5175,
+   "tag": "minify+obf (+1835B gzip)"
   },
   "wix-full-v1/modules/n1-floating-controls-v632.js": {
    "sha256": "f77a80a3e8d9874e4550f66418e60b51dd62f5225c27ef6b558dbadc90c87b7d",
@@ -54,32 +54,32 @@
    "tag": "minify (perf-kritik: obf yok)"
   },
   "wix-full-v1/modules/n1-footer-v646.js": {
-   "sha256": "5fbc1b67d470d6a7e0a28346ba75581bfa644d7fc28f79a4347c51854851a0ed",
-   "raw": 4783,
-   "gzip": 2191,
-   "brotli": 1900,
-   "tag": "minify+obf (+789B gzip)"
+   "sha256": "2b7aefdf10d828f1e36e008aa11b4f469cab603a7d9212fdc887a14998c41cf5",
+   "raw": 4709,
+   "gzip": 2188,
+   "brotli": 1926,
+   "tag": "minify+obf (+784B gzip)"
   },
   "wix-full-v1/modules/n1-gads-v643.js": {
-   "sha256": "37b48e51deb71e8c8d9504b2763627b7aed703e610c7d7932a818fce6adb997e",
-   "raw": 2086,
-   "gzip": 1115,
-   "brotli": 978,
-   "tag": "minify+obf (+509B gzip)"
+   "sha256": "8948acdaf52d0e0be62c393ede58ee5cb9a613d5ac6ab8b8908663e3461c3eea",
+   "raw": 2011,
+   "gzip": 1098,
+   "brotli": 953,
+   "tag": "minify+obf (+488B gzip)"
   },
   "wix-full-v1/modules/n1-links-v646.js": {
-   "sha256": "4f28decc06d9503100a114dbbbba13254ba4667242fd50f836e3f08c2a38b726",
-   "raw": 2841,
-   "gzip": 1345,
-   "brotli": 1207,
-   "tag": "minify+obf (+510B gzip)"
+   "sha256": "cdf36abdb2e00b3dc310b60413e2201760e085c73c88fa610e896c14d85d7962",
+   "raw": 2739,
+   "gzip": 1300,
+   "brotli": 1159,
+   "tag": "minify+obf (+469B gzip)"
   },
   "wix-full-v1/modules/n1-partners-v617.js": {
-   "sha256": "529fcfeca4243f84254882b31db7e09d067e2732ada0ce294ffbb34e405b70fd",
-   "raw": 3704,
-   "gzip": 1556,
-   "brotli": 1358,
-   "tag": "minify+obf (+638B gzip)"
+   "sha256": "4e047815ab77eb6df04e3b4b3bf2902dbe30e17deefbcd14f3267e91e1f89714",
+   "raw": 3671,
+   "gzip": 1564,
+   "brotli": 1390,
+   "tag": "minify+obf (+645B gzip)"
   },
   "wix-full-v1/modules/n1-samurai-video-v621.js": {
    "sha256": "2f3c80533908fc131ed746a45de2f7fe0bfac2fc725eac1eceae6fa5c19f744d",
@@ -89,32 +89,32 @@
    "tag": "minify (perf-kritik: obf yok)"
   },
   "wix-full-v1/modules/n1-sectors-v630.js": {
-   "sha256": "6763605bd4bdc0bc5c2c030124a66fe1c0a67b8233a430d05df34dc4f74e9f5e",
-   "raw": 5398,
-   "gzip": 2412,
-   "brotli": 2114,
-   "tag": "minify+obf (+923B gzip)"
+   "sha256": "cc584b8890cf3d78ac10357fa941a90ee0d9a4932483e3e41a6e87112e24a0e5",
+   "raw": 5252,
+   "gzip": 2378,
+   "brotli": 2085,
+   "tag": "minify+obf (+890B gzip)"
   },
   "wix-full-v1/modules/n1-service-links-v644.js": {
-   "sha256": "23031e0e50ae1439f0acf1722d3b52403f2c157fe1af67f6b1e90a47e34e27d9",
-   "raw": 1178,
-   "gzip": 678,
-   "brotli": 580,
-   "tag": "minify+obf (+416B gzip)"
+   "sha256": "c74a77c1c9c4602a6cdbfb76256f55e6fa4d77237d9a9ad03906b4603fc3e073",
+   "raw": 1095,
+   "gzip": 646,
+   "brotli": 551,
+   "tag": "minify+obf (+385B gzip)"
   },
   "wix-full-v1/modules/n1-showreel-v628.js": {
-   "sha256": "8c1cdfd04c64df2e3e131a1741d857ab66d1c5ca437dcdd34ba321160bed5ccd",
-   "raw": 21724,
-   "gzip": 7503,
-   "brotli": 6570,
-   "tag": "minify+obf (+2347B gzip)"
+   "sha256": "f95d2204fc147e2c6f94c2665691a8fa5fb33ca27b7c0286780b8f2a904b022a",
+   "raw": 21752,
+   "gzip": 7496,
+   "brotli": 6539,
+   "tag": "minify+obf (+2339B gzip)"
   },
   "wix-full-v1/modules/n1-stats-v632.js": {
-   "sha256": "f9b5c7d7488cf2ff75c07a0ac1ee59e5e215b27f75b1645e1206cde4ea7de657",
-   "raw": 4481,
-   "gzip": 2050,
-   "brotli": 1787,
-   "tag": "minify+obf (+769B gzip)"
+   "sha256": "3d5323f5a3624919efa6333da24871c1951c441781441603eba4886650384034",
+   "raw": 4345,
+   "gzip": 2019,
+   "brotli": 1810,
+   "tag": "minify+obf (+743B gzip)"
   },
   "wix-full-v1/modules/ronin-hero-v67.js": {
    "sha256": "819742f0e48c258ea841f1f23ff8e89e1105c9f91fcdaa21a8c3d4b4f116582e",
@@ -271,18 +271,18 @@
    "tag": "minify (perf-kritik: obf yok)"
   },
   "wix-home-v656/modules/n1-home-m5.js": {
-   "sha256": "dfc56279f00023a6e02f47b8395ceb0c8ed2a0ebe6d94d023144fbf8816755c6",
-   "raw": 22380,
-   "gzip": 8802,
-   "brotli": 7675,
-   "tag": "minify+obf (+2423B gzip)"
+   "sha256": "10dfb0a8bae03bef49201699707ffd5481729697630059635fd2269a724d29a5",
+   "raw": 22481,
+   "gzip": 8935,
+   "brotli": 7813,
+   "tag": "minify+obf (+2554B gzip)"
   },
   "wix-home-v656/modules/n1-m5-build.js": {
-   "sha256": "c51f489fa0dd221820d07668be68d5bff0bca11ad7dc781c10fd7d873b3e43f5",
-   "raw": 23044,
-   "gzip": 7193,
-   "brotli": 6417,
-   "tag": "minify+obf (+1592B gzip)"
+   "sha256": "8b02ee9ae133b810d49a6943222bbfb6f4e39308c0ae9812ed4535a2bafad038",
+   "raw": 23086,
+   "gzip": 7249,
+   "brotli": 6420,
+   "tag": "minify+obf (+1648B gzip)"
   },
   "wix-markalar-v1/n1-markalar-data-v1.js": {
    "sha256": "17486ed0ee1c55525a562356cc5d5fab85795eb09e44de8db7e1b919dc0c4753",

@@ -1,60 +1,69 @@
-# WORKER_GATEWAY — Cloudflare Worker + R2 Production Asset Gateway
+# WORKER_GATEWAY — Cloudflare Worker + R2 Production Asset Gateway (V1.2 FINAL)
 
-Worker: `1n-production-assets` · `https://1n-production-assets.app-309.workers.dev` · R2 binding `ASSETS_BUCKET` → bucket `1n-production-assets` (Standard, EEUR) · **R2 Public Access: KAPALI** (erişim yalnız Worker). DNS/nameserver değişmedi; `assets.reklam1n.com` kullanılmıyor.
+Worker: `1n-production-assets` · `https://1n-production-assets.app-309.workers.dev` · R2 binding `ASSETS_BUCKET` → bucket `1n-production-assets` (Standard, EEUR) · **R2 Public Access KAPALI** (erişim yalnız Worker). DNS/nameserver değişmedi; `assets.reklam1n.com` kullanılmıyor.
 
 > Worker **henüz nihai Production değil.** Önce trafik kapasitesi, performans ve güvenilirlik doğrulanacak.
 
-## 1. Yol şeması (R2 anahtar yapısı)
+Tek dosya Worker kodu: **`production-security-v1/worker/worker.js`** — doğrudan Cloudflare "Edit code" alanına yapıştırılabilir.
+
+## 1. Yol şeması
 ```
-GET /<sürüm>/<yol>                 → R2 anahtarı: <sürüm>/<yol>
-GET /<sürüm>/<40hex-sha>/<yol>     → R2 anahtarı: <sürüm>/<yol>   (SHA segmenti atlanır)
+GET /v1/<yol>                  → R2 anahtarı: v1/<yol>
+GET /v1/<7-40hex-sha>/<yol>    → R2 anahtarı: v1/<yol>   (sha güvenli normalize edilir)
+GET /rollback-v22/<yol>        → yalnız ROLLBACK_ENABLED="1" iken; aksi halde 404
 ```
-- Sürümler: **`v1`** (Production, minify+obf), **`rollback-v22`** (ham V2.2 geri dönüş).
-- **SHA atlama ZORUNLU.** Sayfa JS'lerinin bir kısmı adresi `CDN + "<sha>/yol"` biçiminde kurar (örn. menü verisi, footer, markalar veri dosyası). Bu yüzden isteğe `/v1/<sha>/yol` girebilir. Gateway ilk segmentten sonra 7–40 hex bir segment görürse **atlamalı** ve aynı R2 nesnesine çözmeli. Aksi halde bu dosyalar 404 verir ve menü/footer kırılır.
+Opsiyonel SHA atlama gereklidir: bazı sayfa JS'leri adresi `CDN + "<sha>/yol"` biçiminde kurar; isteğe sha girebilir.
 
-## 2. Worker'ınızda olması gerekenler (mevcut V1.0 ile karşılaştırın)
-Referans uygulama: **`production-security-v1/worker/worker.js`**. Mevcut Worker'ınız (sürüm `f98ee036`) aşağıdakileri karşılamıyorsa **güncelleyin** (ayrı teslim — canlı Worker'a bu ortamdan erişilemedi, kodu siz yayınlayacaksınız):
+## 2. Güvenlik kontrolleri (V1.0 + sertleştirme) — worker.js'de uygulandı
+- **Uzantı allowlist** (js, css, json, webp, png, jpg, gif, svg, mp4, webm, bin, woff2, woff, ttf, ico, txt).
+- **Manifest allowlist (ikinci kapı):** normalize edilmiş yol, R2'deki `<sürüm>/manifest.json` dosya listesinde değilse 404. Sadece uzantıya güvenilmez.
+- `decodeURIComponent` hata kontrolü (bozuk kodlama → 404).
+- **Gizli dosya** (`.` ile başlayan segment), **boş segment**, **ters slash** (`\`), **kontrol karakteri** (`\u0000-\u001f`, `\u007f`), **path traversal** (`..`, `//`, encoded) → 404.
+- `X-Content-Type-Options: nosniff` + `Cross-Origin-Resource-Policy: cross-origin`.
+- Yalnız GET/HEAD/OPTIONS (diğer → 405).
 
-| Gereksinim | Neden |
-|---|---|
-| **Opsiyonel `<sha>/` segmentini atla** | Bölünmüş adres kurgusu; yoksa menü verisi/footer/markalar 404 |
-| **MIME türleri** (`.js→application/javascript`, `.css→text/css`, `.webp`, `.mp4`, `.bin→application/octet-stream`, `.woff2`, `.svg`, `.json`) | Wix Custom Element ve tarayıcı doğru yorumlasın. R2 nesnesinde content-type yoksa uzantıdan ata |
-| **CORS** (`Access-Control-Allow-Origin`, `OPTIONS` preflight 204) | Wix sayfası (reklam1n.com) çapraz kaynak yükler |
-| **Range Request** (`.bin`, `.mp4` → 206 + `Content-Range` + `Accept-Ranges: bytes`) | Ronin kare paketi ve mobil video byte-serve |
-| **ETag** (R2 `httpEtag`) + **304** (`If-None-Match`) | Önbellek doğrulama, tekrar indirmeyi azalt |
-| **Cache-Control: immutable** (`max-age=31536000`) | Sürümlü adresler değişmez; tarayıcı+edge önbelleği |
-| **Edge cache** (`caches.default`, sha normalize edildikten sonra) | R2 okuma ve gecikmeyi azalt |
-| **Yalnız GET/HEAD/OPTIONS**, bilinmeyen sürüm/`..` → 404 | Güvenlik |
+## 3. SHA normalize güvenliği (bağımsız doğrulandı — madde 2)
+"Aynı yol farklı commit'lerde farklı içerik" riski bağımsız kontrol edildi: canlı sette aynı yol **5** kez iki farklı SHA'da yükleniyor (hepsi partner görseli) ve **beşi de byte-özdeş** (SHA'lar arası sha256 aynı). Yani yanlış kaynak eşlemesi mümkün değil. Ek güvence: Worker, sha'yı normalize ettikten sonra yolu **manifest allowlist** ile doğrular; Production sürümü tek tutarlı snapshot olduğu için her yolda tek içerik vardır.
 
-## 3. Production paketi uyumu
-`node build.mjs --prod-base https://1n-production-assets.app-309.workers.dev/v1` ile üretilen paket:
-- 42 JS, 15 CSS, 61 medya. Tüm iç jsDelivr adresleri Worker tabanına yeniden yazıldı (**0 sızıntı**: dist'te kalan `cdn.jsdelivr.net/gh/1ndigitalmedia` yok).
-- Literal URL'ler → `…/v1/<yol>`; bölünmüş kurgu → `…/v1/<sha>/<yol>` (Worker sha'yı atlar).
-- Yerel benzetimde (Worker davranışı taklit: `/v1/` + opsiyonel `<sha>/` soyma) Chromium+WebKit, masaüstü+mobil parity: menü 3 kart, Intelligence→/intelligence, mobil Ronin m5 video, **0 JS hatası, 0 eksik** (TEST_REPORT).
+## 4. Range / koşullu istek (madde 3) — otomatik test edildi
+- Geçerli range → **206** + `Content-Range: bytes s-e/size` + doğru `Content-Length` + `Accept-Ranges: bytes`.
+- **Suffix** (`bytes=-500`) ve **açık uçlu** (`bytes=100-`) desteklenir.
+- Karşılanamaz range → **416** + `Content-Range: bytes */size`.
+- **HEAD** gövdesiz (200/206).
+- **If-None-Match** eşleşir → **304**; **If-Range** eşleşmezse tam gövde (200), eşleşirse 206.
 
-## 4. R2'ye yükleme (manuel panel)
-**`package/1n-production-assets-r2.zip`** (50 MB, 330 dosya). Kök klasörler R2 anahtar öneki:
-```
-v1/wix-global-shell-v1/...        v1/wix-full-v1/...       v1/wix-v647/media/*.bin  ...
-rollback-v22/wix-global-shell-v1/...                       ...
-```
-- R2 panelinden ZIP içeriğini **bucket köküne** çıkarın; anahtarlar `v1/…` ve `rollback-v22/…` olmalı.
-- R2 panelde ZIP açılmıyorsa `v1/` ve `rollback-v22/` klasörlerini `wrangler r2 object put` / `rclone` ile yükleyin (CDN_ARCHITECTURE komut örnekleri).
-- Content-Type: R2 çoğu türü uzantıdan atar; Worker zaten eksikse uzantıdan tamamlıyor.
+## 5. Edge cache (madde 4) — otomatik test edildi
+- **Yalnız tam gövde 200 GET** `caches.default`'a yazılır. HEAD, Range/206, 304 ve hata yanıtları cache'lenmez (tam dosya cache girişini bozmaz).
+- Cache anahtarı normalize: sürüm + yol (sha'sız, range'siz, origin'siz) → sha'lı/sha'sız istek aynı girişi paylaşır.
+- CORS cache uyumlu: statik kimliksiz varlıklar için `Access-Control-Allow-Origin: *` (origin'den bağımsız, cache güvenli). İsteğe bağlı `ALLOW_ORIGIN` değişkeniyle kısıtlanırsa `Vary: Origin` eklenir.
 
-## 5. Free plan ve maliyet değerlendirmesi
-**Workers Free: günlük 100.000 istek.** workers.dev adresinde **her istek bir Worker çağrısıdır** (edge cache Worker'ı atlamaz; atlamak için özel alan adı + Cache Rules gerekir).
-- Bir sayfa ~30 dosya yükler. Tarayıcı önbelleği (immutable, 1 yıl) sayesinde **tekrar ziyaretler ~0 istek**.
-- İlk (soğuk) ziyaret ≈ 30 çağrı. 100.000 ÷ 30 ≈ **günde ~3.300 soğuk sayfa yükü** (tarayıcı önbelleği olmadan en kötü hâl). Gerçekte tekrar ziyaret + önbellekle efektif kapasite çok daha yüksek.
-- **Trafik bunu aşarsa:** (a) özel alan adı + Cache Rules → edge cache Worker'ı atlar, çağrı sayısı düşer; ya da (b) Workers Paid ($5/ay, 10M istek/ay). **Satın alma yapılmadı — kararı siz verin.**
+## 6. immutable cache (madde 7)
+`Cache-Control: public, max-age=31536000, immutable` **yalnız değişmez sürüm adreslerine** (`v1/…`, `rollback-v22/…` varlık dosyaları). `manifest.json` kısa cache (`max-age=300`) — allowlist güncellenebilsin.
 
-**R2 işlem maliyeti:** Class B (GET) ~$0.36/milyon, ücretsiz 10M/ay. Edge+tarayıcı önbelleğiyle origin R2 okumaları minimumda. Önbelleksiz en kötü 90M/ay ≈ $32/ay; önbellekle pratikte ücretsiz katman içinde. Depolama ~54 MB (iki sürüm) → ücretsiz 10 GB altında. Egress $0. (Resmi oranlar bu ortamdan doğrulanamadı — CDN_ARCHITECTURE.)
+## 7. rollback-v22 aktivasyonu (madde 5)
+Ham V2.2 geri dönüş kaynakları R2'de `rollback-v22/…` altında durur ama **varsayılan KAPALI**: Worker yalnız `ROLLBACK_ENABLED="1"` değişkeni varken sunar.
+**Aktivasyon:** Cloudflare → Worker `1n-production-assets` → Settings → Variables → `ROLLBACK_ENABLED = 1` ekle → Deploy. Geri dönüş biter bitmez değişkeni kaldırın (tekrar kapalı). Bu sırada Wix Server URL'lerini `ROLLBACK.md` §2 Worker geri dönüş adreslerine alın.
 
-## 6. Önbellek stratejisi
-- **Sürümlü + değişmez:** `/v1/…` ve `/rollback-v22/…` adresleri asla değişmez → `Cache-Control: public, max-age=31536000, immutable`. Yeni sürümde yeni yol (`/v2/…`), eski yol geri dönüş için kalır.
-- **Edge:** Worker `caches.default`'a yazar (sha normalize edilmiş anahtarla; sha'lı/sha'sız istek aynı edge girişini paylaşır).
-- **Tarayıcı:** immutable sayesinde tekrar ziyaret ağ isteği üretmez.
-- **Geçersiz kılma:** sürüm klasörü değiştiğinden purge gerekmez; acil durumda Cloudflare cache purge.
+## 8. Mevcut Worker V1.0 → V1.2 güncelleme
+Canlı Worker'ınıza (`f98ee036`) bu ortamdan erişilemedi (workers.dev proxy engelli). `worker/worker.js` içeriğini Cloudflare "Edit code" alanına yapıştırıp Deploy edin; ardından `ROLLBACK_ENABLED` dışındaki davranış hazır. **Kritik:** opsiyonel `<sha>/` atlama + manifest allowlist yoksa menü verisi/footer 404 verir.
 
-## 7. Doğrulama
-R2 yüklemesinden sonra **sizin ortamınızda**: `bash scripts/verify-worker.sh` — 200/MIME/CORS/OPTIONS/Range/206/ETag/edge-cache/opsiyonel-sha/404 + manifest ile SHA-256 bütünlük. (Worker'a bu ortamdan erişilemediği için burada çalıştırılamadı.)
+## 9. R2'ye yükleme (madde 8)
+**`package/1n-production-assets-r2.zip`** — ZIP kök klasörleri R2 anahtar önekidir.
+- **Bağımsız sayım:** ZIP'te **238 gerçek dosya** (94 dizin girişi hariç; toplam 332 giriş). **v1/ 119 dosya** (118 varlık + `manifest.json`), **rollback-v22/ 119 dosya**. (Önceki "330" sayısı dizin girişlerini de sayıyordu; gerçek dosya 236 idi, manifest eklenince 238.)
+- R2 panelinden içeriği **bucket köküne** çıkarın → anahtarlar `v1/…`, `rollback-v22/…`.
+- `manifest.json` dahil (Worker allowlist + doğrulama bunu kullanır).
+
+## 10. Free plan ve maliyet (madde 8)
+**Workers Free: 100.000 istek/gün.** workers.dev'de **edge cache kullanılsa bile her istek bir Worker çağrısıdır** (Worker atlanmaz). Gerçek trafik verisine erişilemediği için **ücretsiz kullanım garantisi verilmez.**
+- Bir sayfa ~30 dosya; tarayıcı önbelleği (immutable) tekrar ziyaretleri ~0 isteğe indirir.
+- Worker çağrısını tamamen düşürmek isterseniz: özel alan adı + Cloudflare **Cache Rules** (edge cache Worker'dan ÖNCE sunar) ya da Workers Paid ($5/ay, 10M/ay). **Satın alma yapılmadı.**
+- R2 Class B okuma ücretsiz 10M/ay; immutable + edge cache ile origin okuma minimumda. Depolama ~54 MB (iki sürüm) < 10 GB. Egress $0. (Resmi oranlar bu ortamdan doğrulanamadı.)
+
+## 11. Testler
+**Otomatik (bu ortamda, R2+cache shim ile Worker mantığı):** `tests/worker-test.mjs` → **34/34 geçti**: 200/MIME/CORS/ETag/nosniff/CORP/immutable, OPTIONS 204, HEAD, opsiyonel-sha, Range 206/suffix/açık-uçlu, 416+`*/size`, 304, If-Range, gizli/kötü-uzantı/traversal/ters-slash 404, manifest-dışı 404, rollback kapalı/açık, bilinmeyen sürüm 404, POST 405, edge cache yalnız tam GET.
+
+**Tarayıcı (Production paketi, worker-sim ile aynı kaynak):** `tests/wk-local.js` → **WebKit 1440+390 ve Chromium 1440+390 geçti**: sürüm 1.2.0, header+footer render, 6 menü başlığı, 3 kart (Başlangıca Dön·A7·1N Intelligence), Intelligence→/intelligence, **0 JS hatası**. (Madde 9: önceki WebKit masaüstü "takılması" `route.fulfill` ile canlı Wix sayfasına çapraz-kaynak script enjeksiyonunun WebKit CORS reddiydi — bir harness artefaktı; aynı kaynakta tekrarlı testlerle WebKit tam geçti. Zamanlama değildi.)
+
+**Gerçek Cloudflare'de doğrulanamayanlar (bu ortamdan workers.dev engelli):** canlı Worker 200/MIME/CORS/Range/ETag/edge-cache davranışı ve SHA-256 bütünlük. R2 yüklemesinden sonra sizin ortamınızda:
+- Windows: `powershell -ExecutionPolicy Bypass -File scripts/verify-worker.ps1` (jq/Git Bash gerekmez; SHA-256 bütünlük dahil).
+- Linux/mac: `bash scripts/verify-worker.sh`.

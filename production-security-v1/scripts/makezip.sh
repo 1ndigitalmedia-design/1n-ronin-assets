@@ -6,5 +6,5 @@ WB="https://1n-production-assets.app-309.workers.dev"
 node build/build.mjs --release v1 --prod-base "$WB/v1" >/dev/null
 node build/build.mjs --release rollback-v22 --mode rollback --prod-base "$WB/rollback-v22" >/dev/null
 mkdir -p package; rm -f package/1n-production-assets-r2.zip
-( cd dist && zip -q -r -X ../package/1n-production-assets-r2.zip v1 rollback-v22 -x '*/manifest.json' )
+( cd dist && zip -q -r -X ../package/1n-production-assets-r2.zip v1 rollback-v22 )
 echo "ZIP: package/1n-production-assets-r2.zip ($(du -h package/1n-production-assets-r2.zip|cut -f1), $(unzip -l package/1n-production-assets-r2.zip|tail -1|awk '{print $2}') dosya)"

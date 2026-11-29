@@ -31,6 +31,13 @@ for p in "wix-v647/media/ronin-Bd-v67-a.bin" "wix-home-v656/media/ronin-m5-film.
   chk "$(echo "$H"|grep -ic 'content-range: bytes 0-1023')" "1" "Content-Range $p"
   chk "$(echo "$H"|grep -ic 'accept-ranges: bytes')" "1" "Accept-Ranges $p"
 done
+# 6b) 416 karşılanamaz range
+code=$(curl -s -o /dev/null -w '%{http_code}' -r 999999999- "$BASE/$VER/wix-v647/media/ronin-Bd-v67-a.bin"); chk "$code" "416" "416 karşılanamaz range"
+# 6c) rollback varsayılan KAPALI (404)
+code=$(curl -s -o /dev/null -w '%{http_code}' "$BASE/rollback-v22/wix-global-shell-v1/modules/n1-header-v16.js"); chk "$code" "404" "rollback varsayılan kapalı 404"
+# 6d) gizli dosya / kötü uzantı
+chk "$(curl -s -o /dev/null -w '%{http_code}' "$BASE/$VER/wix-global-shell-v1/.gizli")" "404" "gizli dosya 404"
+chk "$(curl -s -o /dev/null -w '%{http_code}' "$BASE/$VER/wix-global-shell-v1/x.php")" "404" "kötü uzantı 404"
 # 5) Edge cache: iki istek, ikincisi HIT olmalı
 curl -s -o /dev/null "$BASE/$VER/wix-global-shell-v1/modules/n1-header-v16.js"
 cf2=$(curl -s -D - -o /dev/null "$BASE/$VER/wix-global-shell-v1/modules/n1-header-v16.js" | grep -i 'cf-cache-status\|^age:' | tr -d '\r')
