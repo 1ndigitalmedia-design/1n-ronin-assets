@@ -1,0 +1,27 @@
+# bağımlılıklar (yeniden kurulabilir)
+node_modules/
+*/node_modules/
+# test build'i (dist/v1 ile aynı mantık)
+dist/test/
+# Production dist: kod+manifest tutulur; kopyalanan büyük medya (kaynakla özdeş, build ile üretilir) hariç
+dist/v1/**/*.mp4
+dist/v1/**/*.bin
+dist/v1/**/media/**
+dist/v1/**/aktarim-medya/**
+# Production dist v2 (V1.2.2 görsel regresyon düzeltmesi): kod+manifest tutulur; büyük medya hariç
+dist/v2/**/*.mp4
+dist/v2/**/*.bin
+dist/v2/**/media/**
+dist/v2/**/aktarim-medya/**
+# geçici
+*.ndjson
+
+# güvenlik denetimi — Public depoya konmaz (§20); özel çalışma ortamında tutulur
+security/
+docs/SECURITY_AUDIT.md
+# Worker build çıktıları ve R2 ZIP (yeniden üretilebilir; git'e konmaz)
+dist/rollback-v22/**/*.mp4
+dist/rollback-v22/**/*.bin
+dist/rollback-v22/**/media/**
+dist/rollback-v22/**/aktarim-medya/**
+package/*.zip

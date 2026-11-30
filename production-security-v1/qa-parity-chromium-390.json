@@ -1,0 +1,53 @@
+{
+ "br": "chromium",
+ "w": 390,
+ "R": {
+  "/": {
+   "header": true,
+   "items": [
+    "Kısaca Biz",
+    "Hizmetler",
+    "Markalar",
+    "Akademi",
+    "İnsan Kaynakları",
+    "İletişim"
+   ],
+   "cards": [
+    "n1h-brandcard",
+    "n1h-a7card",
+    "n1h-a7card n1h-intelcard"
+   ],
+   "intel": "https://www.reklam1n.com/intelligence",
+   "plat": 0,
+   "ronin": [
+    "ronin-m5-film.mp4"
+   ],
+   "cta": [
+    "/kisaca-biz"
+   ],
+   "footer": true
+  },
+  "/reklam-yonetimi": {
+   "header": true,
+   "footer": true,
+   "h1": "REKLAMYÖNETİMİ."
+  },
+  "/iletisim": {
+   "gh": true,
+   "gf": true,
+   "ver": "1.2.0",
+   "cta": false,
+   "cards": [
+    "n1h-brandcard",
+    "n1h-a7card",
+    "n1h-a7card n1h-intelcard"
+   ]
+  }
+ },
+ "errs": [],
+ "miss": [
+  "wix-full-v1/aktarim-medya/img/eco/zeyp.png",
+  "wix-full-v1/aktarim-medya/img/eco/hementik.png",
+  "wix-full-v1/aktarim-medya/img/eco/live.png"
+ ]
+}

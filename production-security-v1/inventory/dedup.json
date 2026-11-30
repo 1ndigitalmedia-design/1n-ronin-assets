@@ -1,0 +1,348 @@
+{
+ "total_files": 1514,
+ "total_bytes": 171597096,
+ "dup_groups": 100,
+ "dup_files": 204,
+ "dup_wasted_bytes": 15701844,
+ "by_ext": [
+  {
+   "ext": ".bin",
+   "n": 25,
+   "bytes": 70007026
+  },
+  {
+   "ext": ".png",
+   "n": 191,
+   "bytes": 34430522
+  },
+  {
+   "ext": ".mp4",
+   "n": 5,
+   "bytes": 26004551
+  },
+  {
+   "ext": ".jpg",
+   "n": 335,
+   "bytes": 18040994
+  },
+  {
+   "ext": ".js",
+   "n": 298,
+   "bytes": 13136624
+  },
+  {
+   "ext": ".json",
+   "n": 229,
+   "bytes": 4628846
+  },
+  {
+   "ext": ".webp",
+   "n": 67,
+   "bytes": 2803042
+  },
+  {
+   "ext": ".log",
+   "n": 124,
+   "bytes": 860492
+  },
+  {
+   "ext": ".md",
+   "n": 108,
+   "bytes": 736578
+  },
+  {
+   "ext": ".css",
+   "n": 20,
+   "bytes": 289972
+  },
+  {
+   "ext": ".html",
+   "n": 29,
+   "bytes": 231350
+  },
+  {
+   "ext": ".py",
+   "n": 38,
+   "bytes": 201915
+  },
+  {
+   "ext": ".txt",
+   "n": 13,
+   "bytes": 56133
+  },
+  {
+   "ext": ".csv",
+   "n": 1,
+   "bytes": 50982
+  },
+  {
+   "ext": ".zip",
+   "n": 1,
+   "bytes": 39090
+  },
+  {
+   "ext": ".svg",
+   "n": 13,
+   "bytes": 34803
+  },
+  {
+   "ext": ".sh",
+   "n": 14,
+   "bytes": 27615
+  },
+  {
+   "ext": ".jsonl",
+   "n": 2,
+   "bytes": 9068
+  },
+  {
+   "ext": ".pyc",
+   "n": 1,
+   "bytes": 7493
+  }
+ ],
+ "by_topdir": [
+  {
+   "dir": "wix-v647",
+   "bytes": 34149717
+  },
+  {
+   "dir": "wix-global-shell-v1",
+   "bytes": 27538678
+  },
+  {
+   "dir": "wix-mobile-performance-v14",
+   "bytes": 22345463
+  },
+  {
+   "dir": "wix-home-v650",
+   "bytes": 10940786
+  },
+  {
+   "dir": "wix-home-v649",
+   "bytes": 10700605
+  },
+  {
+   "dir": "wix-home-v656",
+   "bytes": 10665959
+  },
+  {
+   "dir": "wix-home-v655",
+   "bytes": 10663475
+  },
+  {
+   "dir": "wix-career-v1",
+   "bytes": 9228790
+  },
+  {
+   "dir": "wix-global-stability-v13",
+   "bytes": 7635202
+  },
+  {
+   "dir": "wix-global-menu-v12",
+   "bytes": 7459715
+  },
+  {
+   "dir": "ronin-d-v3.bin",
+   "bytes": 5176035
+  },
+  {
+   "dir": "ronin-d.bin",
+   "bytes": 5154742
+  },
+  {
+   "dir": "ronin-m-v3.bin",
+   "bytes": 2155688
+  },
+  {
+   "dir": "ronin-m.bin",
+   "bytes": 2155682
+  },
+  {
+   "dir": "wix-mobile-stability-v1",
+   "bytes": 1384039
+  },
+  {
+   "dir": "wix-sitewide-mobile-fix-2026-11-26",
+   "bytes": 1240110
+  },
+  {
+   "dir": "wix-full-v1",
+   "bytes": 716616
+  },
+  {
+   "dir": "n1-intelligence",
+   "bytes": 668483
+  },
+  {
+   "dir": "wix-markalar-v1",
+   "bytes": 428935
+  },
+  {
+   "dir": "wix-uygulama-gelistirme-v2",
+   "bytes": 177547
+  },
+  {
+   "dir": "wix-yasal-sayfalar-v1",
+   "bytes": 170714
+  },
+  {
+   "dir": "wix-uiux-tasarim-v28",
+   "bytes": 123801
+  },
+  {
+   "dir": "wix-yapay-zeka-v2",
+   "bytes": 104390
+  },
+  {
+   "dir": "wix-reklam-yonetimi-v23",
+   "bytes": 101184
+  },
+  {
+   "dir": "wix-kreatif-produksiyon-v23",
+   "bytes": 98824
+  },
+  {
+   "dir": "wix-home-v648",
+   "bytes": 97414
+  },
+  {
+   "dir": "wix-sosyal-medya-v27",
+   "bytes": 90573
+  },
+  {
+   "dir": "wix-e-ticaret-yonetimi-v23",
+   "bytes": 87238
+  },
+  {
+   "dir": "wix-kisaca-biz-v1",
+   "bytes": 69558
+  },
+  {
+   "dir": "poster-d.webp",
+   "bytes": 21696
+  },
+  {
+   "dir": "poster-m.webp",
+   "bytes": 18110
+  },
+  {
+   "dir": "wix-studyo-v1",
+   "bytes": 17497
+  },
+  {
+   "dir": "wix-video-autoplay-fix-2026-11-25",
+   "bytes": 6435
+  },
+  {
+   "dir": "CLEANUP-2026-11-26.md",
+   "bytes": 3378
+  },
+  {
+   "dir": "README.md",
+   "bytes": 17
+  }
+ ],
+ "dup_examples": [
+  [
+   "wix-home-v655/media/ronin-m5-film-2x.mp4",
+   "wix-home-v656/media/ronin-m5-film-2x.mp4"
+  ],
+  [
+   "wix-home-v655/media/ronin-m5-film.mp4",
+   "wix-home-v656/media/ronin-m5-film.mp4"
+  ],
+  [
+   "wix-global-shell-v1/qa/smoke-iletisim-mobil-chromium.png",
+   "wix-global-shell-v1/screenshots/raw/shell-iletisim-390-chromium-full.png"
+  ],
+  [
+   "wix-career-v1/qa/smoke/insan-kaynaklari-mobil-webkit-full.png",
+   "wix-career-v1/screenshots/insan-kaynaklari-mobil-webkit-full.png"
+  ],
+  [
+   "wix-career-v1/qa/smoke/staj-programlari-mobil-webkit-full.png",
+   "wix-career-v1/screenshots/staj-programlari-mobil-webkit-full.png"
+  ],
+  [
+   "wix-mobile-performance-v14/media/stills/contact-sheets/sheet-reklam-karar.jpg",
+   "wix-mobile-performance-v14/media/stills/contact-sheets/sheet-sosyal-final.jpg"
+  ],
+  [
+   "wix-global-shell-v1/qa/smoke-iletisim-mobil-chromium-menu.png",
+   "wix-global-shell-v1/screenshots/bagimsiz-header-menu-mobil.png"
+  ],
+  [
+   "wix-mobile-performance-v14/media/stills/reklam-yonetimi/reklam-karar-1920.webp",
+   "wix-mobile-performance-v14/media/stills/sosyal-medya/sosyal-final-1920.webp"
+  ],
+  [
+   "wix-global-shell-v1/qa/smoke-iletisim-masaustu-chromium-menu.png",
+   "wix-global-shell-v1/screenshots/bagimsiz-header-menu-masaustu.png"
+  ],
+  [
+   "wix-career-v1/qa/smoke/staj-programlari-mobil-webkit.png",
+   "wix-career-v1/screenshots/staj-programlari-mobil-webkit.png"
+  ],
+  [
+   "wix-career-v1/qa/smoke/insan-kaynaklari-mobil-webkit.png",
+   "wix-career-v1/screenshots/insan-kaynaklari-mobil-webkit.png"
+  ],
+  [
+   "wix-mobile-performance-v14/media/stills/reklam-yonetimi/reklam-karar-1280.webp",
+   "wix-mobile-performance-v14/media/stills/sosyal-medya/sosyal-final-1280.webp"
+  ],
+  [
+   "wix-mobile-performance-v14/screenshots/visual/home-tablet-live-80.jpg",
+   "wix-mobile-performance-v14/screenshots/visual/home-tablet-v14-80.jpg"
+  ],
+  [
+   "wix-mobile-performance-v14/screenshots/visual/reklam-yonetimi-tablet-live-40.jpg",
+   "wix-mobile-performance-v14/screenshots/visual/reklam-yonetimi-tablet-v14-40.jpg"
+  ],
+  [
+   "wix-mobile-performance-v14/screenshots/visual/kreatif-produksiyon-tablet-live-40.jpg",
+   "wix-mobile-performance-v14/screenshots/visual/kreatif-produksiyon-tablet-v14-40.jpg"
+  ],
+  [
+   "wix-mobile-performance-v14/screenshots/visual/ui-ux-tasarim-tablet-live-80.jpg",
+   "wix-mobile-performance-v14/screenshots/visual/ui-ux-tasarim-tablet-v14-80.jpg"
+  ],
+  [
+   "wix-mobile-performance-v14/screenshots/visual/yapay-zeka-mobil-live-20.jpg",
+   "wix-mobile-performance-v14/screenshots/visual/yapay-zeka-mobil-v14-20.jpg"
+  ],
+  [
+   "wix-home-v655/site/n1-home-m5.css",
+   "wix-home-v656/site/n1-home-m5.css"
+  ],
+  [
+   "wix-mobile-performance-v14/screenshots/visual/reklam-yonetimi-tablet-live-20.jpg",
+   "wix-mobile-performance-v14/screenshots/visual/reklam-yonetimi-tablet-v14-20.jpg"
+  ],
+  [
+   "wix-mobile-performance-v14/screenshots/visual/kreatif-produksiyon-tablet-live-20.jpg",
+   "wix-mobile-performance-v14/screenshots/visual/kreatif-produksiyon-tablet-v14-20.jpg"
+  ],
+  [
+   "wix-mobile-performance-v14/screenshots/visual/uygulama-gelistirme-mobil-live-20.jpg",
+   "wix-mobile-performance-v14/screenshots/visual/uygulama-gelistirme-mobil-v14-20.jpg"
+  ],
+  [
+   "wix-mobile-performance-v14/screenshots/visual/uygulama-gelistirme-masaustu-live-40.jpg",
+   "wix-mobile-performance-v14/screenshots/visual/uygulama-gelistirme-masaustu-v14-40.jpg"
+  ],
+  [
+   "wix-mobile-performance-v14/media/stills/reklam-yonetimi/reklam-karar-960.webp",
+   "wix-mobile-performance-v14/media/stills/sosyal-medya/sosyal-final-960.webp"
+  ],
+  [
+   "wix-mobile-performance-v14/screenshots/visual/home-mobil-live-80.jpg",
+   "wix-mobile-performance-v14/screenshots/visual/home-mobil-v14-80.jpg"
+  ],
+  [
+   "wix-mobile-performance-v14/screenshots/visual/reklam-yonetimi-masaustu-live-40.jpg",
+   "wix-mobile-performance-v14/screenshots/visual/reklam-yonetimi-masaustu-v14-40.jpg"
+  ]
+ ]
+}

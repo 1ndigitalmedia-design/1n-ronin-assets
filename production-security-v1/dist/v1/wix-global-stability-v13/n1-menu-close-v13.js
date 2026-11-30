@@ -1,0 +1,20 @@
+/*! 1N Digital Media — reklam1n.com — Production build v1. Tum haklari saklidir. */
+/*!
+ * n1-menu-close v1.3.0 — 1N Digital Media · menünün sayfa geçişinde tam kapanması (PROBLEM 01)
+ *
+ * Kök neden (MENU_FIX_REPORT.md): header v12'de kapanış yalnızca CSS geçişleriyle (opacity/transform, kart başına
+ * gecikme) yürür. Alt bağlantıya basılınca close() durumu anında "kapalı" yapar ama tarayıcı yeni belgeye geçerken
+ * eski belgenin son çizilen karesini gösterir; o karede geçiş henüz ilerlememiştir (WebKit ölçümü: tıklamadan 146 ms
+ * sonra data-open=false, "Başlangıca Dön" kartı opacity 1, MENU simgesi hâlâ ×). Wix'in sayfa geçişi (View
+ * Transition) ve BFCache de bu kareyi kullanabilir.
+ *
+ * Ne yapar (header/markup dosyalarına dokunmadan; Wix özel kod, body-end):
+ *  - Menü açıkken BAŞKA bir belgeye giden bağlantıya basılınca: geçişler kapatılır (data-n1-instant) ve header'ın kendi
+ *    close() yöntemi çağrılır → kapalı durum aynı karede çizilir. Gezinme tarayıcının kendisine bırakılır
+ *    (preventDefault yok, JS ile yönlendirme yok).
+ *  - pageswap / pagehide: açık menü varsa geçişsiz kapatılır (geçiş görüntüsü ve BFCache kopyası kapalı olur).
+ *  - pageshow (BFCache dönüşü): kapalı durum yeniden doğrulanır; geçişler iki kare sonra geri açılır.
+ *  - Aynı sayfa içi çapalar (#ust vb.) ve menünün normal aç/kapa animasyonları değişmez.
+ * Tasarım, Hizmetler/İnsan Kaynakları alt menüleri ve diğer bileşenler değişmez. Kapsam: yalnızca n1-header olan sayfalar.
+ */
+!function(){"use strict";if(!window.__n1MenuClose){var t={instantCloses:0,hideCloses:0,showFixes:0};window.__n1MenuClose={version:"1.3.0",stats:t},document.addEventListener("click",(function(n){if(!(n.defaultPrevented||n.button||n.metaKey||n.ctrlKey||n.shiftKey||n.altKey)){var o=n.target&&n.target.closest?n.target.closest("a[href]"):null;if(o&&function(t){if(!t||t.hasAttribute("download"))return!1;var e=(t.getAttribute("target")||"").toLowerCase();if(e&&"_self"!==e)return!1;var n,a=t.getAttribute("href");if(!a||"#"===a.charAt(0)||/^(javascript|mailto|tel):/i.test(a))return!1;try{n=new URL(a,location.href)}catch(t){return!1}return!(n.origin===location.origin&&n.pathname===location.pathname&&n.search===location.search)}(o)){var s=e().filter(a);s.length&&(s.forEach(i),t.instantCloses++,setTimeout((function(){"visible"===document.visibilityState&&r(1)}),1500))}}}),!0),window.addEventListener("pageswap",o),window.addEventListener("pagehide",o),window.addEventListener("pageshow",(function(n){if(n.persisted){var o=e().filter(a);o.forEach(i),o.length&&t.showFixes++,r(2)}}))}function e(){return[].slice.call(document.querySelectorAll("n1-header"))}function n(t){return t.panel||null}function a(t){return t.hasAttribute("data-open")||!(!n(t)||!n(t).hasAttribute("data-open"))}function i(t){!function(){if(!document.getElementById("n1-menu-close-v13")){var t=document.createElement("style");t.id="n1-menu-close-v13",t.textContent="n1-header[data-n1-instant],n1-header[data-n1-instant] *,n1-header[data-n1-instant]::before,.n1h-panel[data-n1-instant],.n1h-panel[data-n1-instant] *,.n1h-panel[data-n1-instant]::before{transition:none!important;transition-delay:0s!important;animation:none!important}",(document.head||document.documentElement).appendChild(t)}}();var e=n(t);t.setAttribute("data-n1-instant",""),e&&e.setAttribute("data-n1-instant","");try{"function"==typeof t.close&&t.open&&t.close(!1)}catch(t){}if(t.removeAttribute("data-open"),e){e.removeAttribute("data-open");try{e.inert=!0}catch(t){}[].forEach.call(e.querySelectorAll(".n1h-sub[data-open]"),(function(t){t.removeAttribute("data-open")})),[].forEach.call(e.querySelectorAll('.n1h-item[aria-expanded="true"]'),(function(t){t.setAttribute("aria-expanded","false")}))}var a=t.querySelector(".n1h-menu");a&&a.setAttribute("aria-expanded","false");try{t.open=!1,"number"==typeof t.sub&&(t.sub=-1)}catch(t){}(e||t).offsetWidth}function r(t){var a=t||2;!function t(){if(--a>0)return requestAnimationFrame(t);e().forEach((function(t){t.removeAttribute("data-n1-instant");var e=n(t);e&&e.removeAttribute("data-n1-instant")}))}()}function o(){var n=e().filter(a);n.forEach(i),n.length&&t.hideCloses++}}();

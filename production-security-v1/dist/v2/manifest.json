@@ -1,0 +1,752 @@
+{
+ "release": "v2",
+ "prodBase": "https://1n-production-assets.app-309.workers.dev/v2",
+ "builtAt": "2026-11-30T12:43:20.017Z",
+ "obfuscation": false,
+ "files": {
+  "wix-full-v1/modules/js/gsap-vault-mit-v629.js": {
+   "sha256": "0e3c125e014021718ba1f333d5586171a1623ea7f41bacf66d6a9992fa622794",
+   "raw": 9218,
+   "gzip": 3723,
+   "brotli": 3138,
+   "tag": "minify (kütüphane)"
+  },
+  "wix-full-v1/modules/js/onizleme.js": {
+   "sha256": "f88b6527f480509a00273db89ea8601e52eabff1086e2af1505bf89144bc918d",
+   "raw": 646,
+   "gzip": 441,
+   "brotli": 359,
+   "tag": "minify"
+  },
+  "wix-full-v1/modules/n1-about-v644.js": {
+   "sha256": "c2b1cce36d3ae86eebc02faed7dc8b9309dbc88eb9ad0f187aa837aab3cee08f",
+   "raw": 2719,
+   "gzip": 1210,
+   "brotli": 1036,
+   "tag": "minify"
+  },
+  "wix-full-v1/modules/n1-brands-v625.js": {
+   "sha256": "875c737dc7e78a9eef9764924f11e912f7a0c10949032e312cc7e8a8053095fd",
+   "raw": 3847,
+   "gzip": 1707,
+   "brotli": 1477,
+   "tag": "minify"
+  },
+  "wix-full-v1/modules/n1-contact-cta-v644.js": {
+   "sha256": "62ededeb7040a507f69554f1d7454580c8907389ca4218e7020b88acc5046f3a",
+   "raw": 3162,
+   "gzip": 1328,
+   "brotli": 1154,
+   "tag": "minify"
+  },
+  "wix-full-v1/modules/n1-ecosystem-v647-wix.js": {
+   "sha256": "5034daed65445e98406f8b2d4e772306ab7b8a355c3bbee8e3a213f803814239",
+   "raw": 9313,
+   "gzip": 3985,
+   "brotli": 3556,
+   "tag": "minify"
+  },
+  "wix-full-v1/modules/n1-floating-controls-v632.js": {
+   "sha256": "4195bcbbcf470bea9576f1c8cc0fe88f45b9c83c7cb9df56f331f97dc62fa1e5",
+   "raw": 11819,
+   "gzip": 4257,
+   "brotli": 3668,
+   "tag": "minify (perf-kritik: obf yok)"
+  },
+  "wix-full-v1/modules/n1-footer-v646.js": {
+   "sha256": "67290a59e611a968d240ac9ae61f90053953de839fcabadcde4a43717323ef28",
+   "raw": 3112,
+   "gzip": 1405,
+   "brotli": 1190,
+   "tag": "minify"
+  },
+  "wix-full-v1/modules/n1-gads-v643.js": {
+   "sha256": "97e533a4529b643f22113b27795b1c881495855318b4d5b5b700b932825f31c2",
+   "raw": 1043,
+   "gzip": 607,
+   "brotli": 514,
+   "tag": "minify"
+  },
+  "wix-full-v1/modules/n1-links-v646.js": {
+   "sha256": "d5fe63fdb4ff04963e8b5c56a98ad132e6c0dd2fa3ecbeb447d75bbaeb18b757",
+   "raw": 1758,
+   "gzip": 832,
+   "brotli": 753,
+   "tag": "minify"
+  },
+  "wix-full-v1/modules/n1-partners-v617.js": {
+   "sha256": "e74adf0aeb705e72d9e478f49f229f3a4a7c6d94cdd97cf31faa775bb218fb51",
+   "raw": 2173,
+   "gzip": 915,
+   "brotli": 787,
+   "tag": "minify"
+  },
+  "wix-full-v1/modules/n1-samurai-video-v621.js": {
+   "sha256": "d9a24222ad938747427c41bc0378a1a718cebcafb5bf3ce03f62ed3e3c2ec934",
+   "raw": 3483,
+   "gzip": 1695,
+   "brotli": 1450,
+   "tag": "minify (perf-kritik: obf yok)"
+  },
+  "wix-full-v1/modules/n1-sectors-v630.js": {
+   "sha256": "5562be9de602c0b021b2de27aff1af798b3ecb50b3e87832ba9ed0f5e14d5688",
+   "raw": 3395,
+   "gzip": 1489,
+   "brotli": 1294,
+   "tag": "minify"
+  },
+  "wix-full-v1/modules/n1-service-links-v644.js": {
+   "sha256": "e94d29c437f291c47318e02b9620bbeba43421169739c1f8d29bf9447da3baca",
+   "raw": 341,
+   "gzip": 259,
+   "brotli": 221,
+   "tag": "minify"
+  },
+  "wix-full-v1/modules/n1-showreel-v628.js": {
+   "sha256": "83bbc26520e9b09d3c7c599c02a89dc9d372f5b807f355c316745d6e41070d9f",
+   "raw": 15403,
+   "gzip": 5155,
+   "brotli": 4546,
+   "tag": "minify"
+  },
+  "wix-full-v1/modules/n1-stats-v632.js": {
+   "sha256": "a30a70c12cdb6b80db92108d22049f00a6ca06cb3c71b60cfb7ebb4ae993a67f",
+   "raw": 2794,
+   "gzip": 1275,
+   "brotli": 1105,
+   "tag": "minify"
+  },
+  "wix-full-v1/modules/ronin-hero-v67.js": {
+   "sha256": "419b51f8974f66401c385e71f8651936d7281c7a12717b6385bf9ee3f2db7777",
+   "raw": 22700,
+   "gzip": 8546,
+   "brotli": 7664,
+   "tag": "minify (perf-kritik: obf yok)"
+  },
+  "wix-full-v1/modules/ronin-type-v613.js": {
+   "sha256": "da69124bd4462d730f8065aabd65c491ffc92c5b5ee4f46928f5077e27dc80ed",
+   "raw": 5183,
+   "gzip": 2541,
+   "brotli": 2199,
+   "tag": "minify (perf-kritik: obf yok)"
+  },
+  "wix-global-shell-v1/modules/n1-header-v14.js": {
+   "sha256": "31cd344f992e3b993c82de288b01180f91d3b6424a08233a1d306072f4903525",
+   "raw": 29026,
+   "gzip": 8929,
+   "brotli": 7911,
+   "tag": "minify (perf-kritik: obf yok)"
+  },
+  "wix-global-shell-v1/modules/n1-header-v15.js": {
+   "sha256": "7dc7cd15e1195fc5b314f81704dca2a578ee4989cad55bd566211916538edac7",
+   "raw": 34758,
+   "gzip": 11404,
+   "brotli": 10008,
+   "tag": "minify (perf-kritik: obf yok)"
+  },
+  "wix-global-shell-v1/modules/n1-header-v16.js": {
+   "sha256": "78b03f0ca9fe666a36968f4f14550e7af3e2acf61d98f1eb3892f437d578fdc7",
+   "raw": 27633,
+   "gzip": 8589,
+   "brotli": 7613,
+   "tag": "minify (perf-kritik: obf yok)"
+  },
+  "wix-global-shell-v1/n1-global-shell-v1-1.js": {
+   "sha256": "1bc12ed65a9ca7efd37bbba6c9a62d6a32f2c2bd12bea255e340209af693e2c4",
+   "raw": 12731,
+   "gzip": 4851,
+   "brotli": 4159,
+   "tag": "minify (perf-kritik: obf yok)"
+  },
+  "wix-global-shell-v1/n1-global-shell-v1-2.js": {
+   "sha256": "ebd0b9f757409d86da46db14aa9f5268ed34174b52b7ecc44a306ef3da373105",
+   "raw": 12731,
+   "gzip": 4817,
+   "brotli": 4140,
+   "tag": "minify (perf-kritik: obf yok)"
+  },
+  "wix-global-shell-v1/pages/n1-career-v4.js": {
+   "sha256": "c239fbfec6ebac0bdeca4ccc51e3e95689013e5de64bb30262574e66ede72297",
+   "raw": 25607,
+   "gzip": 8900,
+   "brotli": 7830,
+   "tag": "minify (perf-kritik: obf yok)"
+  },
+  "wix-global-shell-v1/site/n1-site-markup-v16.js": {
+   "sha256": "acb20617fe27640af9836c52faa1ea95ec09e7e3f2bed527a38296c80df08276",
+   "raw": 37056,
+   "gzip": 11104,
+   "brotli": 9579,
+   "tag": "minify (perf-kritik: obf yok)"
+  },
+  "wix-global-shell-v1/site/n1-site-markup-v17.js": {
+   "sha256": "1dcf5f6bd37ddce7f0f18a3a81c0cd61b60f4a1a1b59060393acae1ca44a4d96",
+   "raw": 36200,
+   "gzip": 10918,
+   "brotli": 9396,
+   "tag": "minify (perf-kritik: obf yok)"
+  },
+  "wix-global-shell-v1/sites/home/n1-site-wix-v663.js": {
+   "sha256": "217f872e48dfd5f2a6ff458b36b6ae65938d1081ae75750ad74ec9a13e686878",
+   "raw": 23860,
+   "gzip": 8093,
+   "brotli": 7316,
+   "tag": "minify (perf-kritik: obf yok)"
+  },
+  "wix-global-shell-v1/sites/pages/wix-e-ticaret-yonetimi-v29/n1-e-ticaret-yonetimi-v29.js": {
+   "sha256": "0b730e49e1e381cae034a992aeca3984192cb53c10235350823c5017b2ea7dad",
+   "raw": 74847,
+   "gzip": 22137,
+   "brotli": 19150,
+   "tag": "minify (perf-kritik: obf yok)"
+  },
+  "wix-global-shell-v1/sites/pages/wix-kisaca-biz-v5/n1-kisaca-biz-v5.js": {
+   "sha256": "9778eb20a34727c6727ec62cef9ca57715e350a639eff60a9fd73067abd85bc7",
+   "raw": 46122,
+   "gzip": 14170,
+   "brotli": 12499,
+   "tag": "minify (perf-kritik: obf yok)"
+  },
+  "wix-global-shell-v1/sites/pages/wix-kreatif-produksiyon-v28/n1-kreatif-produksiyon-v28.js": {
+   "sha256": "06dedd71c29b980e43afa20e48771a0e3f85a1937f1e96ec61c3fc59dba8194b",
+   "raw": 84473,
+   "gzip": 25405,
+   "brotli": 22216,
+   "tag": "minify (perf-kritik: obf yok)"
+  },
+  "wix-global-shell-v1/sites/pages/wix-markalar-v15/n1-markalar-v15.js": {
+   "sha256": "a24a9d815a2439df0fc4f0b660642faff7f09d00da8cd8aaa2b530e1b090e92c",
+   "raw": 216073,
+   "gzip": 102032,
+   "brotli": 92625,
+   "tag": "minify (perf-kritik: obf yok)"
+  },
+  "wix-global-shell-v1/sites/pages/wix-reklam-yonetimi-v28/n1-reklam-yonetimi-v28.js": {
+   "sha256": "0c0ae1a2a7a02b6428ea8db0ed7c59692829e82eae2836577877d291a84014c0",
+   "raw": 89351,
+   "gzip": 24873,
+   "brotli": 21359,
+   "tag": "minify (perf-kritik: obf yok)"
+  },
+  "wix-global-shell-v1/sites/pages/wix-sosyal-medya-v32/n1-sosyal-medya-v32.js": {
+   "sha256": "7e488ba24ca5451fa0be4aba73073d17e3cb8fbf6e9e486d93d012ae5f8f1403",
+   "raw": 77252,
+   "gzip": 23306,
+   "brotli": 20344,
+   "tag": "minify (perf-kritik: obf yok)"
+  },
+  "wix-global-shell-v1/sites/pages/wix-uiux-tasarim-v34/n1-uiux-tasarim-v34.js": {
+   "sha256": "4e6784b6d3e28653d9f87d8f23f632694237c489448c50181b7a2ab95ed3872f",
+   "raw": 109112,
+   "gzip": 29639,
+   "brotli": 25614,
+   "tag": "minify (perf-kritik: obf yok)"
+  },
+  "wix-global-shell-v1/sites/pages/wix-uygulama-gelistirme-v7/n1-uygulama-gelistirme-v7.js": {
+   "sha256": "5110c855dacab2952cd9e3475019727dff8473312e9faf0a99530acb2a77e679",
+   "raw": 155159,
+   "gzip": 39120,
+   "brotli": 33179,
+   "tag": "minify (perf-kritik: obf yok)"
+  },
+  "wix-global-shell-v1/sites/pages/wix-yapay-zeka-v7/n1-yapay-zeka-v7.js": {
+   "sha256": "c7fac8fbf337247f381bf905c4fb7cd520ef1b3da2ff91b1c0d7a2c286484882",
+   "raw": 92330,
+   "gzip": 25776,
+   "brotli": 21930,
+   "tag": "minify (perf-kritik: obf yok)"
+  },
+  "wix-global-shell-v1/sites/pages/wix-yasal-sayfalar-v5/n1-yasal-sayfalar-v5.js": {
+   "sha256": "c6a0ed6dcde4a1e6e85e5dfaae34a4ea67bf172f47c00e5923e70e1d785429ef",
+   "raw": 94004,
+   "gzip": 29576,
+   "brotli": 25555,
+   "tag": "minify (perf-kritik: obf yok)"
+  },
+  "wix-global-stability-v13/n1-menu-close-v13.js": {
+   "sha256": "021c3db83c31c0c8622818215746962d4cb2bb80ffe9f23136efcb6ba240022c",
+   "raw": 4287,
+   "gzip": 2029,
+   "brotli": 1779,
+   "tag": "minify (perf-kritik: obf yok)"
+  },
+  "wix-home-v656/modules/n1-home-m5.js": {
+   "sha256": "2cb2bc8da85ffc88d02d21ed5f6d629da3e5e7a9192f1d0135563153dcab4b85",
+   "raw": 17180,
+   "gzip": 6355,
+   "brotli": 5642,
+   "tag": "minify"
+  },
+  "wix-home-v656/modules/n1-m5-build.js": {
+   "sha256": "7d4d3485fb4ba55b6b0c992cc9188d570917a9141f08e6ea03debffdaddae0ed",
+   "raw": 16748,
+   "gzip": 5577,
+   "brotli": 4930,
+   "tag": "minify"
+  },
+  "wix-markalar-v1/n1-markalar-data-v1.js": {
+   "sha256": "3f4416a7d9784ec739e46821a2a96f945a04ee136bdfcaadf447dab520aeca9a",
+   "raw": 17976,
+   "gzip": 3435,
+   "brotli": 2934,
+   "tag": "minify (perf-kritik: obf yok)"
+  },
+  "wix-mobile-performance-v14/home/n1-video-m5-v14.js": {
+   "sha256": "172dd417ef5163bb07f221f3461ce551c7cee72da1659aeed7f937afa23bda7e",
+   "raw": 17199,
+   "gzip": 6100,
+   "brotli": 5489,
+   "tag": "minify (perf-kritik: obf yok)"
+  },
+  "wix-full-v1/modules/n1-about-v635.css": {
+   "sha256": "e0480d5ed67ee136382ff64a2aebad698abe7d1ad0d5bae927803afa9b083dbb",
+   "raw": 2635,
+   "gzip": 1086,
+   "brotli": 912,
+   "tag": "css-min"
+  },
+  "wix-full-v1/modules/n1-brands-v625.css": {
+   "sha256": "28725101b333cec04313618616a17b63ac4c55a633c4527fe26e9316e3841401",
+   "raw": 5025,
+   "gzip": 1904,
+   "brotli": 1620,
+   "tag": "css-min"
+  },
+  "wix-full-v1/modules/n1-contact-cta-v634.css": {
+   "sha256": "3224299784771525c808bb76719dd49c824114ef1830a3f13c37805b18ac8f43",
+   "raw": 3766,
+   "gzip": 1418,
+   "brotli": 1197,
+   "tag": "css-min"
+  },
+  "wix-full-v1/modules/n1-ecosystem-v647.css": {
+   "sha256": "292f7d3e819cf5f5b693003e059ce0f333a2f5a9f76f3244a62cc3cead105433",
+   "raw": 8035,
+   "gzip": 2415,
+   "brotli": 2053,
+   "tag": "css-min"
+  },
+  "wix-full-v1/modules/n1-footer-v636.css": {
+   "sha256": "b172bb9e24f6f63632c35b47d6757fa32c22a3c078bded6a49783dc14520c684",
+   "raw": 4291,
+   "gzip": 1491,
+   "brotli": 1256,
+   "tag": "css-min"
+  },
+  "wix-full-v1/modules/n1-gads-v643.css": {
+   "sha256": "c7de07af25dcddf6216dfdbaf37c062016a11a04c0fbf0da8b93031a055e1537",
+   "raw": 1307,
+   "gzip": 607,
+   "brotli": 512,
+   "tag": "css-min"
+  },
+  "wix-full-v1/modules/n1-partners-v617.css": {
+   "sha256": "8445b666e5b0d4c7ccafbe27ef781b7dca3f0dfcb4fe2558109084c5d41b5def",
+   "raw": 4843,
+   "gzip": 1581,
+   "brotli": 1344,
+   "tag": "css-min"
+  },
+  "wix-full-v1/modules/n1-samurai-video-v632.css": {
+   "sha256": "e768520f8981a2a93356d468acd58c2141cc6ef5a04807b086e25a8a5a7038c4",
+   "raw": 1165,
+   "gzip": 598,
+   "brotli": 459,
+   "tag": "css-min"
+  },
+  "wix-full-v1/modules/n1-sectors-v630.css": {
+   "sha256": "87406e40651c16f0b5990eddcdaacad921bd3eb99c3dd7df8609bb8289617b6d",
+   "raw": 3303,
+   "gzip": 1320,
+   "brotli": 1109,
+   "tag": "css-min"
+  },
+  "wix-full-v1/modules/n1-showreel-v628.css": {
+   "sha256": "e1c113b4070cdfb797a0037184d64a2b0a559f9d89fe1dfb5548c82aa7b9931f",
+   "raw": 8911,
+   "gzip": 2710,
+   "brotli": 2334,
+   "tag": "css-min"
+  },
+  "wix-full-v1/modules/n1-stats-v632.css": {
+   "sha256": "b3aa11eea6c7a45c872ff5508ba9c813b4cceaa7ecf039b584adff86faa11e8e",
+   "raw": 2067,
+   "gzip": 936,
+   "brotli": 775,
+   "tag": "css-min"
+  },
+  "wix-full-v1/modules/n1-video-band-v633.css": {
+   "sha256": "258e589ac3f7c09cafdf24a7342c3088c8d23d40521d120046a983df69074874",
+   "raw": 226,
+   "gzip": 170,
+   "brotli": 133,
+   "tag": "css-min"
+  },
+  "wix-full-v1/site/n1-site-base-v1.css": {
+   "sha256": "49eba0d9d1516fb5b867bbb911fd3a790ebbc7d9af1123d4bc63eeb77ad4106d",
+   "raw": 10742,
+   "gzip": 2735,
+   "brotli": 2370,
+   "tag": "css-min"
+  },
+  "wix-home-v656/site/n1-home-m5.css": {
+   "sha256": "0f52eb4173d0a2c463618f1c25966f24e5dabf2c67fb9feb4207158b55edb90c",
+   "raw": 51212,
+   "gzip": 7792,
+   "brotli": 6829,
+   "tag": "css-min"
+  },
+  "wix-studyo-v1/site/n1-inner-responsive-v6.css": {
+   "sha256": "a0ecf30b8e01b3810225bd8f0caf5b2d025aca0c37609801936aead3c479af28",
+   "raw": 14373,
+   "gzip": 3060,
+   "brotli": 2592,
+   "tag": "css-min"
+  },
+  "wix-full-v1/aktarim-medya/img/eco/a7.png": {
+   "sha256": "e478e992e1b1dfe55007c238a500b7d7ba8edacd3e07a6141221e0633ba9e0b5",
+   "raw": 16611,
+   "tag": "media"
+  },
+  "wix-full-v1/aktarim-medya/img/eco/hementik.png": {
+   "sha256": "0905bc251f9640e77d590372fdf005404024472ad1b73a345149e1d45daa00ca",
+   "raw": 16978,
+   "tag": "media"
+  },
+  "wix-full-v1/aktarim-medya/img/eco/live.png": {
+   "sha256": "a1d6da492d5226f999369ba7bee8153b3e05f35e8609f7aea015459961bdec15",
+   "raw": 19449,
+   "tag": "media"
+  },
+  "wix-full-v1/aktarim-medya/img/eco/zeyp.png": {
+   "sha256": "4524095c290230c9585cc3f5ec76955bdf4cc903e1d512ac3de3b19052a7479c",
+   "raw": 31761,
+   "tag": "media"
+  },
+  "wix-full-v1/aktarim-medya/img/partners/google-partner.png": {
+   "sha256": "69daa041ea2eaeff13d000b17322ffb2a501fd446180fad934273081dde1040f",
+   "raw": 11462,
+   "tag": "media"
+  },
+  "wix-full-v1/aktarim-medya/img/partners/meta-business-partner.png": {
+   "sha256": "0083170566af24cc0d8d4930907b8f6f5319f056864dd7493a2cafd916e9a271",
+   "raw": 18424,
+   "tag": "media"
+  },
+  "wix-full-v1/aktarim-medya/img/partners/tiktok-marketing-partner.webp": {
+   "sha256": "d07f1a977349777b3a7bc0a683ed6dc801a0f32e77e6c634d1cfefff11b9b052",
+   "raw": 47256,
+   "tag": "media"
+  },
+  "wix-full-v1/aktarim-medya/img/partners/wix-partners.png": {
+   "sha256": "35b319b90f828fe411fb443c6dc28ed4d8cf17ea1ae7c57ccbedc0731d20de75",
+   "raw": 15015,
+   "tag": "media"
+  },
+  "wix-full-v1/aktarim-medya/img/partners/wix-velo-certified.png": {
+   "sha256": "de7e5c041689795794b91e59b5a3c2dc695acbfcf16871c754c65ce2e2e34518",
+   "raw": 35133,
+   "tag": "media"
+  },
+  "wix-full-v1/aktarim-medya/img/ronin-cta-v634.webp": {
+   "sha256": "cd84e08c939c65f56a685827d4677a343fe50f839d3b336955618ec6ecde51e2",
+   "raw": 48064,
+   "tag": "media"
+  },
+  "wix-home-v656/media/ronin-m5-film-2x.mp4": {
+   "sha256": "6c76309be1c8c65022314f8dc9cb0fef6e31eed6d23aa7f6de02a5af73564bf6",
+   "raw": 6321737,
+   "tag": "media"
+  },
+  "wix-home-v656/media/ronin-m5-film.mp4": {
+   "sha256": "d5b1ebc7784bed594483571d3389c28fa1b4dc7ff9c095df17c6a7f3651e99f2",
+   "raw": 4125701,
+   "tag": "media"
+  },
+  "wix-home-v656/media/ronin-m5-poster.webp": {
+   "sha256": "00d27b717e4f2ee8cef6f729dcfe3527368989d179843eac31733ba9a1d02f20",
+   "raw": 27356,
+   "tag": "media"
+  },
+  "wix-mobile-performance-v14/media/stills/e-ticaret-yonetimi/eticaret-store-480.webp": {
+   "sha256": "9659a10a5df5a5ae51174d23f6334e0489fd81d9c3dcfb21643763a00c1e6d22",
+   "raw": 19946,
+   "tag": "media"
+  },
+  "wix-mobile-performance-v14/media/stills/e-ticaret-yonetimi/eticaret-store-720.webp": {
+   "sha256": "a0967042c77ce18b3b7a71fa4a0f508ddae6ccd85adc42a442d4a4ad5161f449",
+   "raw": 33104,
+   "tag": "media"
+  },
+  "wix-mobile-performance-v14/media/stills/e-ticaret-yonetimi/eticaret-trio-480.webp": {
+   "sha256": "abc5f111d7689d25ce84c1f992b23d7707cbc2cc8dc53eed7f9e51a2cdff3243",
+   "raw": 34938,
+   "tag": "media"
+  },
+  "wix-mobile-performance-v14/media/stills/e-ticaret-yonetimi/eticaret-trio-720.webp": {
+   "sha256": "724fc76da464c273d8f7ce91e6fec10e53af2406347fda268aeefb41879fee02",
+   "raw": 59024,
+   "tag": "media"
+  },
+  "wix-mobile-performance-v14/media/stills/kreatif-produksiyon/kreatif-monitor-1280.webp": {
+   "sha256": "c470ba4c423270019bf46c3addaaf24cdbbf06d68965580712de91cb59579964",
+   "raw": 48010,
+   "tag": "media"
+  },
+  "wix-mobile-performance-v14/media/stills/kreatif-produksiyon/kreatif-monitor-1920.webp": {
+   "sha256": "b77b68966a22f26a3e996b8725116443245fd255843d15b631fbd40995801080",
+   "raw": 68854,
+   "tag": "media"
+  },
+  "wix-mobile-performance-v14/media/stills/kreatif-produksiyon/kreatif-monitor-480.webp": {
+   "sha256": "f4d269637338b316d157d68a3a6d1c20aea45842a0a2294eaf453f2f993c2df1",
+   "raw": 14572,
+   "tag": "media"
+  },
+  "wix-mobile-performance-v14/media/stills/kreatif-produksiyon/kreatif-monitor-720.webp": {
+   "sha256": "f2a623efb8fe01b079d2283373143e230b00073f68a03d4612c9b6b2b11db8eb",
+   "raw": 25114,
+   "tag": "media"
+  },
+  "wix-mobile-performance-v14/media/stills/kreatif-produksiyon/kreatif-monitor-960.webp": {
+   "sha256": "2c199bc5ea3e7cad8a7e04925520d240a12063dd6347c935ec59abf4990c6fe9",
+   "raw": 34862,
+   "tag": "media"
+  },
+  "wix-mobile-performance-v14/media/stills/reklam-yonetimi/reklam-karar-1280.webp": {
+   "sha256": "dc3928d13bbcaa4347722d1e0aeeffdc8a6ee0b6ccda7f54ad45b86b0dbc2b12",
+   "raw": 83878,
+   "tag": "media"
+  },
+  "wix-mobile-performance-v14/media/stills/reklam-yonetimi/reklam-karar-1920.webp": {
+   "sha256": "3087b521d9db34403d4f9c03056a2ec980616516aead6f2e38567e8969ae8ea6",
+   "raw": 151334,
+   "tag": "media"
+  },
+  "wix-mobile-performance-v14/media/stills/reklam-yonetimi/reklam-karar-480.webp": {
+   "sha256": "827dbcc823b819d1c00e76069f5e89214a4e95bc08eaa3972c92ff694dc96bc0",
+   "raw": 18742,
+   "tag": "media"
+  },
+  "wix-mobile-performance-v14/media/stills/reklam-yonetimi/reklam-karar-720.webp": {
+   "sha256": "67253fa5db4d1d2831c8ddb4bd5dc9fcf8853ae14ae669ae453c90482876b22b",
+   "raw": 35866,
+   "tag": "media"
+  },
+  "wix-mobile-performance-v14/media/stills/reklam-yonetimi/reklam-karar-960.webp": {
+   "sha256": "1fcb369cdea84f6963899b57be65b772863c213b966fa677331119f32c9842b7",
+   "raw": 54806,
+   "tag": "media"
+  },
+  "wix-mobile-performance-v14/media/stills/reklam-yonetimi/reklam-manifesto-1280.webp": {
+   "sha256": "4835842aa7314cbbb8d8d961a1fdf8685ae2c8db2efb8f191659ccb327117d9f",
+   "raw": 55826,
+   "tag": "media"
+  },
+  "wix-mobile-performance-v14/media/stills/reklam-yonetimi/reklam-manifesto-480.webp": {
+   "sha256": "90f77f6ac27ec7aa9fbe6e9b5efaf8edf68180ae499f8e08aeb4a8c9bb1e884e",
+   "raw": 17160,
+   "tag": "media"
+  },
+  "wix-mobile-performance-v14/media/stills/reklam-yonetimi/reklam-manifesto-720.webp": {
+   "sha256": "06835b12b27c697c12fcad9b6b77624c214d7395644417e99fc95dd0731a405f",
+   "raw": 29106,
+   "tag": "media"
+  },
+  "wix-mobile-performance-v14/media/stills/reklam-yonetimi/reklam-manifesto-960.webp": {
+   "sha256": "66d04611f4702da8e71ea248505dc792a820a5d7b2f7f32f8b108784026b940e",
+   "raw": 41588,
+   "tag": "media"
+  },
+  "wix-mobile-performance-v14/media/stills/sosyal-medya/sosyal-final-1280.webp": {
+   "sha256": "dc3928d13bbcaa4347722d1e0aeeffdc8a6ee0b6ccda7f54ad45b86b0dbc2b12",
+   "raw": 83878,
+   "tag": "media"
+  },
+  "wix-mobile-performance-v14/media/stills/sosyal-medya/sosyal-final-1920.webp": {
+   "sha256": "3087b521d9db34403d4f9c03056a2ec980616516aead6f2e38567e8969ae8ea6",
+   "raw": 151334,
+   "tag": "media"
+  },
+  "wix-mobile-performance-v14/media/stills/sosyal-medya/sosyal-final-480.webp": {
+   "sha256": "827dbcc823b819d1c00e76069f5e89214a4e95bc08eaa3972c92ff694dc96bc0",
+   "raw": 18742,
+   "tag": "media"
+  },
+  "wix-mobile-performance-v14/media/stills/sosyal-medya/sosyal-final-720.webp": {
+   "sha256": "67253fa5db4d1d2831c8ddb4bd5dc9fcf8853ae14ae669ae453c90482876b22b",
+   "raw": 35866,
+   "tag": "media"
+  },
+  "wix-mobile-performance-v14/media/stills/sosyal-medya/sosyal-final-960.webp": {
+   "sha256": "1fcb369cdea84f6963899b57be65b772863c213b966fa677331119f32c9842b7",
+   "raw": 54806,
+   "tag": "media"
+  },
+  "wix-mobile-performance-v14/media/stills/sosyal-medya/sosyal-hareket-1280.webp": {
+   "sha256": "1d1594a345415a4dc519d8c1253c5280bb251da08b15839617e4a690df79ea59",
+   "raw": 84468,
+   "tag": "media"
+  },
+  "wix-mobile-performance-v14/media/stills/sosyal-medya/sosyal-hareket-1920.webp": {
+   "sha256": "ac9d3283ef2ef8a5f7924fd34cb12b8768ddafef7a7a41910aa9cb67bfbd2078",
+   "raw": 131794,
+   "tag": "media"
+  },
+  "wix-mobile-performance-v14/media/stills/sosyal-medya/sosyal-hareket-480.webp": {
+   "sha256": "50e146176d8ffba97c0d48748ba66ebe4b5721fd16df03db18cb9b1894d8dc0d",
+   "raw": 23030,
+   "tag": "media"
+  },
+  "wix-mobile-performance-v14/media/stills/sosyal-medya/sosyal-hareket-720.webp": {
+   "sha256": "cef595bb91280d99e0cb6ef61615b638dbd7e53029412b42c7e077d90881a96b",
+   "raw": 39740,
+   "tag": "media"
+  },
+  "wix-mobile-performance-v14/media/stills/sosyal-medya/sosyal-hareket-960.webp": {
+   "sha256": "8751a5126c3806ef6b2d757e2cdde9b72286c2c601adfedc30403bbf4af52048",
+   "raw": 57750,
+   "tag": "media"
+  },
+  "wix-mobile-performance-v14/media/stills/sosyal-medya/sosyal-strateji-480.webp": {
+   "sha256": "aec7243b35b6856edbfe29d1bdb958b7d8ff52db5991d8fb597c5dfe7414bbdd",
+   "raw": 6544,
+   "tag": "media"
+  },
+  "wix-mobile-performance-v14/media/stills/sosyal-medya/sosyal-strateji-720.webp": {
+   "sha256": "14727d9e3335006386b324f4c3dac47b16973b342a10bdc3aeb50e5d2869f76a",
+   "raw": 11410,
+   "tag": "media"
+  },
+  "wix-mobile-performance-v14/media/stills/ui-ux-tasarim/uiux-feel-480.webp": {
+   "sha256": "ebb1e457b80c452375b58842c78afbf5d11e083da08294bc120168098351be82",
+   "raw": 22334,
+   "tag": "media"
+  },
+  "wix-mobile-performance-v14/media/stills/ui-ux-tasarim/uiux-feel-720.webp": {
+   "sha256": "cccb8e7f9eed879023ac5fc12ca554245d42234080531c6021657063c8aec363",
+   "raw": 36506,
+   "tag": "media"
+  },
+  "wix-mobile-performance-v14/media/stills/uygulama-gelistirme/uygulama-motion-480.webp": {
+   "sha256": "8fad960a8061fe14160cf763ccc5a78172842982f088ef720e7da12c6bb9edff",
+   "raw": 26044,
+   "tag": "media"
+  },
+  "wix-mobile-performance-v14/media/stills/uygulama-gelistirme/uygulama-motion-720.webp": {
+   "sha256": "ec727214c691ff78ba2e95047a3e5c902ff634ae39f6018d84cc8d55ef61f19f",
+   "raw": 40794,
+   "tag": "media"
+  },
+  "wix-mobile-performance-v14/media/stills/uygulama-gelistirme/uygulama-screens-480.webp": {
+   "sha256": "1e7d65486215f78a70fddad5d80748afaa6979e29bd33bafe11e464c7a4ba9f4",
+   "raw": 19520,
+   "tag": "media"
+  },
+  "wix-mobile-performance-v14/media/stills/uygulama-gelistirme/uygulama-screens-720.webp": {
+   "sha256": "11f7797ffbc2e47976bb353f1f5ea74b0fb5a9b0805e8987c76d52d8f276eb9a",
+   "raw": 34030,
+   "tag": "media"
+  },
+  "wix-mobile-performance-v14/media/stills/uygulama-gelistirme/uygulama-web-480.webp": {
+   "sha256": "cefe49c48e8216cb4cf95d2070cb8f41f572c4dd0fed038260eb2f1276851d36",
+   "raw": 31628,
+   "tag": "media"
+  },
+  "wix-mobile-performance-v14/media/stills/uygulama-gelistirme/uygulama-web-720.webp": {
+   "sha256": "d838d83c17b94a996741a5a16a4f4f28f71f41d3521813ec72179bc6c4227320",
+   "raw": 56420,
+   "tag": "media"
+  },
+  "wix-mobile-performance-v14/media/stills/yapay-zeka/yapay-gen-1080.webp": {
+   "sha256": "5e1df1922eb0ba457c6da258b87e2a8f02ab9639ec920aa46625e119c1305df5",
+   "raw": 181438,
+   "tag": "media"
+  },
+  "wix-mobile-performance-v14/media/stills/yapay-zeka/yapay-gen-480.webp": {
+   "sha256": "b26d867c6ec98770bed57a4048396c52ac6a6178d4a2983986bfa99675201f79",
+   "raw": 59424,
+   "tag": "media"
+  },
+  "wix-mobile-performance-v14/media/stills/yapay-zeka/yapay-gen-720.webp": {
+   "sha256": "931e72f274f09643ea5a3c6745a83b779bf26199034f26a654eec7efc679267b",
+   "raw": 102146,
+   "tag": "media"
+  },
+  "wix-mobile-performance-v14/media/stills/yapay-zeka/yapay-gen-960.webp": {
+   "sha256": "15d0cb46c44f2554d82f44c379b64f28bcec7cc7259633028654c9ed9de0560c",
+   "raw": 150782,
+   "tag": "media"
+  },
+  "wix-mobile-performance-v14/media/stills/yapay-zeka/yapay-story-480.webp": {
+   "sha256": "ce55ffab271fae8bcfeb821bc1a8c775ee5a5aca417b48ee1fd2b10271695261",
+   "raw": 37960,
+   "tag": "media"
+  },
+  "wix-mobile-performance-v14/media/stills/yapay-zeka/yapay-story-608.webp": {
+   "sha256": "e533fdb7325f8e69b104901d3b8688f165f243f9b29ea7c768ac107c814993d5",
+   "raw": 60318,
+   "tag": "media"
+  },
+  "wix-v647/media/ronin-Bd-v67-a.bin": {
+   "sha256": "ac7058ac4a98d74a3dd47e52c5fb16470ca2787c3d766d3409f85bc5b8f6aef1",
+   "raw": 4144204,
+   "tag": "media"
+  },
+  "wix-v647/media/ronin-Bd-v67-a0.bin": {
+   "sha256": "c3f7359f301dd31ce15915aa196b82b3f118f984b7cdfc485041e034efc41e89",
+   "raw": 1228291,
+   "tag": "media"
+  },
+  "wix-v647/media/ronin-Bd-v67-b.bin": {
+   "sha256": "b4dfa152656d3c789bb7a9074cbf507cd2db5066cbe85a4c41206a261aa94d4a",
+   "raw": 7105210,
+   "tag": "media"
+  },
+  "wix-v647/media/ronin-Bx-v67-a.bin": {
+   "sha256": "af281c1ffd063c3c092ca0efa5bf63dccfdd212d89ff226e9121d8bd601b47b3",
+   "raw": 5204692,
+   "tag": "media"
+  },
+  "wix-v647/media/ronin-Bx-v67-a0.bin": {
+   "sha256": "e527182e2c2082727397034248b32055da35f5ba61ec2f7a9772f4566392ec42",
+   "raw": 1547255,
+   "tag": "media"
+  },
+  "wix-v647/media/ronin-Bx-v67-b.bin": {
+   "sha256": "b79756935d3d53f9cacf10fc58c06fe1bedfdf063f6de498f63345d39b3a6bec",
+   "raw": 8999052,
+   "tag": "media"
+  },
+  "wix-v647/media/ronin-m-v63-a.bin": {
+   "sha256": "70aa887e5b6bb1bb502a116a3a08fb0221cf4b4210777b9c22019914d05f1d76",
+   "raw": 1985711,
+   "tag": "media"
+  },
+  "wix-v647/media/ronin-m-v63-a0.bin": {
+   "sha256": "a8cc233b542365989bf3c5fa7303065b7744f2b45dbb48408f880d15a857adcd",
+   "raw": 574966,
+   "tag": "media"
+  },
+  "wix-v647/media/ronin-m-v63-b.bin": {
+   "sha256": "0fb95bc7628c1fe3c4f48e94b13e90a55d1f07b14c3f1e07d4d853ae6f55ad06",
+   "raw": 3285092,
+   "tag": "media"
+  },
+  "wix-v647/media/ronin-v6-poster-m.webp": {
+   "sha256": "f4bf21f53678785263fb424070a4ddf5a52de401f684bc1add117d8ec6972376",
+   "raw": 13548,
+   "tag": "media"
+  },
+  "wix-v647/media/ronin-v67-poster-Bd.webp": {
+   "sha256": "6c608458f8a9c46f56b340814ace66bf75538c65aa5b9f85c74b81ecbedaa51d",
+   "raw": 26766,
+   "tag": "media"
+  },
+  "wix-v647/media/ronin-v67-poster-Bx.webp": {
+   "sha256": "f61a7e8ba2d26d6f3e2a15d9506b658a977e72504cd1edddde7fdc93839a846f",
+   "raw": 34930,
+   "tag": "media"
+  }
+ }
+}

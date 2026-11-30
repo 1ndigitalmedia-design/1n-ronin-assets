@@ -1,0 +1,17 @@
+{
+ "mode": "prod",
+ "w": 390,
+ "errs": [
+  "Failed to fetch",
+  "Failed to fetch"
+ ],
+ "r404": [],
+ "info": {
+  "hero": true,
+  "canvas": false,
+  "canvasPix": 0,
+  "sections": 15,
+  "tier": "",
+  "bodyH": 7881
+ }
+}
