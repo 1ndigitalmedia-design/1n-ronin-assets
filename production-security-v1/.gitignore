@@ -8,6 +8,11 @@ dist/v1/**/*.mp4
 dist/v1/**/*.bin
 dist/v1/**/media/**
 dist/v1/**/aktarim-medya/**
+# Production dist v2 (V1.2.2 görsel regresyon düzeltmesi): kod+manifest tutulur; büyük medya hariç
+dist/v2/**/*.mp4
+dist/v2/**/*.bin
+dist/v2/**/media/**
+dist/v2/**/aktarim-medya/**
 # geçici
 *.ndjson
 

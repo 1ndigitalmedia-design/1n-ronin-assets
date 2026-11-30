@@ -1,0 +1,20 @@
+{
+ "mode": "prod",
+ "w": 1920,
+ "errs": [
+  "Failed to fetch",
+  "Failed to fetch"
+ ],
+ "r404": [
+  "404 wix-v647/media/ronin-Bx-v67-a0.bin",
+  "404 wix-v647/media/ronin-v67-poster-Bx.webp"
+ ],
+ "info": {
+  "hero": true,
+  "canvas": true,
+  "canvasPix": 1440000,
+  "sections": 14,
+  "tier": "x",
+  "bodyH": 15526
+ }
+}

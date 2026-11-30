@@ -1,0 +1,17 @@
+{
+ "mode": "v2",
+ "w": 1920,
+ "errs": [
+  "Failed to fetch",
+  "Failed to fetch"
+ ],
+ "r404": [],
+ "info": {
+  "hero": true,
+  "canvas": true,
+  "canvasPix": 2073600,
+  "sections": 14,
+  "tier": "x",
+  "bodyH": 15517
+ }
+}

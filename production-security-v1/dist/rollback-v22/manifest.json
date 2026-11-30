@@ -1,7 +1,7 @@
 {
  "release": "rollback-v22",
  "prodBase": "https://1n-production-assets.app-309.workers.dev/rollback-v22",
- "builtAt": "2026-11-29T20:39:10.391Z",
+ "builtAt": "2026-11-30T12:46:17.202Z",
  "obfuscation": true,
  "files": {
   "wix-full-v1/modules/js/gsap-vault-mit-v629.js": {
@@ -703,9 +703,49 @@
    "raw": 7105210,
    "tag": "media"
   },
+  "wix-v647/media/ronin-Bx-v67-a.bin": {
+   "sha256": "af281c1ffd063c3c092ca0efa5bf63dccfdd212d89ff226e9121d8bd601b47b3",
+   "raw": 5204692,
+   "tag": "media"
+  },
+  "wix-v647/media/ronin-Bx-v67-a0.bin": {
+   "sha256": "e527182e2c2082727397034248b32055da35f5ba61ec2f7a9772f4566392ec42",
+   "raw": 1547255,
+   "tag": "media"
+  },
+  "wix-v647/media/ronin-Bx-v67-b.bin": {
+   "sha256": "b79756935d3d53f9cacf10fc58c06fe1bedfdf063f6de498f63345d39b3a6bec",
+   "raw": 8999052,
+   "tag": "media"
+  },
+  "wix-v647/media/ronin-m-v63-a.bin": {
+   "sha256": "70aa887e5b6bb1bb502a116a3a08fb0221cf4b4210777b9c22019914d05f1d76",
+   "raw": 1985711,
+   "tag": "media"
+  },
+  "wix-v647/media/ronin-m-v63-a0.bin": {
+   "sha256": "a8cc233b542365989bf3c5fa7303065b7744f2b45dbb48408f880d15a857adcd",
+   "raw": 574966,
+   "tag": "media"
+  },
+  "wix-v647/media/ronin-m-v63-b.bin": {
+   "sha256": "0fb95bc7628c1fe3c4f48e94b13e90a55d1f07b14c3f1e07d4d853ae6f55ad06",
+   "raw": 3285092,
+   "tag": "media"
+  },
+  "wix-v647/media/ronin-v6-poster-m.webp": {
+   "sha256": "f4bf21f53678785263fb424070a4ddf5a52de401f684bc1add117d8ec6972376",
+   "raw": 13548,
+   "tag": "media"
+  },
   "wix-v647/media/ronin-v67-poster-Bd.webp": {
    "sha256": "6c608458f8a9c46f56b340814ace66bf75538c65aa5b9f85c74b81ecbedaa51d",
    "raw": 26766,
+   "tag": "media"
+  },
+  "wix-v647/media/ronin-v67-poster-Bx.webp": {
+   "sha256": "f61a7e8ba2d26d6f3e2a15d9506b658a977e72504cd1edddde7fdc93839a846f",
+   "raw": 34930,
    "tag": "media"
   }
  }

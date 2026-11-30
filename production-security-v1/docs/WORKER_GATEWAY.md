@@ -74,3 +74,18 @@ Canlı Worker'ınıza (`f98ee036`) bu ortamdan erişilemedi (workers.dev proxy e
 **Gerçek Cloudflare'de doğrulanamayanlar (bu ortamdan workers.dev engelli):** canlı Worker 200/MIME/CORS/Range/ETag/edge-cache davranışı ve SHA-256 bütünlük. R2 yüklemesinden sonra sizin ortamınızda:
 - Windows: `powershell -ExecutionPolicy Bypass -File scripts/verify-worker.ps1` (jq/Git Bash gerekmez; SHA-256 bütünlük dahil).
 - Linux/mac: `bash scripts/verify-worker.sh`.
+
+---
+
+## 12. V1.2.2 — Görsel regresyon düzeltmesi (yeni sürüm `v2`)
+V1.2.1 gerçek Wix ortamında görsel kabul testinden kaldı (masaüstü Ronin kayıp; mobil Hizmetler bozuk). Kök neden ve düzeltme `VISUAL_REGRESSION_REPORT.md`'de. Worker bu sürümle **V1.2.2**:
+
+- `BANNER = '1N DIGITAL MEDIA | Production Asset Gateway V1.2.2'`, kök `GET /` bunu döner.
+- `VERSIONS = { 'v1': immutable, 'v2': immutable, 'rollback-v22': rollback }`. **v1 değişmedi** (immutable; üzerine yazılmadı). **v2 yeni, ayrı, değişmez sürüm** — düzeltilmiş içerik yeni URL'de sunulur (aynı URL altında farklı içerik yok).
+- v2 içeriği: minify-only (obfuscation yok → deterministik SHA-256), CSS **level-1** (@media birleştirmesi yok), Ronin **Bx** + **m** kademe binary'leri manifest'e eklendi (fail-closed 404 giderildi).
+- `rollback-v22` yeniden kuruldu: Bx/m binary'leri dahil (geri dönüşte de Ronin eksik kalmaz).
+- Yol şeması değişmedi: `GET /v2/<yol>` veya `GET /v2/<sha>/<yol>`.
+
+**Testler:** `tests/worker-test.mjs` → **50/50** (v2 Bx servis + v2 home-m5.css + banner V1.2.2 dahil). Determinizm: v2 aynı girdi → aynı SHA-256 (doğrulandı). **Gerçek Cloudflare'de doğrulanamadı** (workers.dev bu ortamdan engelli) → R2'ye `package/1n-production-assets-r2-v2.zip` yüklendikten sonra `scripts/verify-worker.*`.
+
+**R2 yükleme paketi:** `package/1n-production-assets-r2-v2.zip` — **254 gerçek dosya** (v2/ 127 + rollback-v22/ 127, her biri 126 varlık + manifest.json). Bucket köküne çıkarın → anahtarlar `v2/…`, `rollback-v22/…`. **v1/ dokunulmaz** (zaten R2'de, immutable).

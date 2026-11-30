@@ -5,6 +5,9 @@
 ## A. Server URL değişiklikleri
 Tag Name ve diğer öznitelikler değişmez. Taban: `https://1n-production-assets.app-309.workers.dev/v1/`.
 
+
+> ### ⚠️ V1.2.2 — `/v1/` yerine `/v2/` kullanın
+> V1.2.1 (`/v1/`) gerçek Wix'te görsel regresyon yarattı (masaüstü Ronin kayıp, mobil Hizmetler bozuk). Düzeltilmiş sürüm **`/v2/`**. Aşağıdaki tablolardaki tüm "Yeni (Worker)" adreslerinde `/v1/` → **`/v2/`** değiştirin. Sayfa yolları/dosya adları aynı kalır. Önce Worker V1.2.2 deploy + `package/1n-production-assets-r2-v2.zip` R2'ye yüklenir. Kök neden ve kanıt: `VISUAL_REGRESSION_REPORT.md`. **Ana sayfa `assets-base`/`ronin-base` öznitelikleri de `/v2/` tabanına çevrilmeli** (bu belgede §B).
 | # | Sayfa / Öğe | URL yolu | Tag Name | Mevcut (canlı V2.2) | Yeni (Worker) |
 |---|---|---|---|---|---|
 | 1 | Ana Sayfa | `/` | `n1-site-v1` | `https://cdn.jsdelivr.net/gh/1ndigitalmedia-design/1n-ronin-assets@f661795b75a011f8e882930df64a20f60a863cba/wix-global-shell-v1/sites/home/n1-site-wix-v662.js` | `https://1n-production-assets.app-309.workers.dev/v1/wix-global-shell-v1/sites/home/n1-site-wix-v663.js` |

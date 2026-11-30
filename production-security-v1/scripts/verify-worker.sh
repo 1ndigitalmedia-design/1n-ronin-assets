@@ -11,7 +11,7 @@ pass=0; fail=0
 chk(){ if [ "$1" = "$2" ]; then pass=$((pass+1)); else fail=$((fail+1)); echo "  KALDI: $3 (beklenen '$2' geldi '$1')"; fi; }
 echo "== Gateway: $BASE/$VER"
 # 0) kök sürüm banner
-banner=$(curl -s "$BASE/"); chk "$banner" "1N DIGITAL MEDIA | Production Asset Gateway V1.2.1" "kök banner sürümü"
+banner=$(curl -s "$BASE/"); chk "$banner" "1N DIGITAL MEDIA | Production Asset Gateway V1.2.2" "kök banner sürümü"
 # 1) OPTIONS preflight
 code=$(curl -s -o /dev/null -w '%{http_code}' -X OPTIONS -H "Origin: $ORIGIN" -H "Access-Control-Request-Method: GET" "$BASE/$VER/wix-global-shell-v1/modules/n1-header-v16.js")
 chk "$code" "204" "OPTIONS preflight 204"

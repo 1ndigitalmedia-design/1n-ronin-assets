@@ -1,0 +1,2 @@
+/*! 1N Digital Media — reklam1n.com — Production build v2. Tum haklari saklidir. */
+!function(){"use strict";var t=window.N1_ROUTES||{};document.querySelectorAll("a[data-service]").forEach((function(e){var r=t[e.getAttribute("data-service")];r&&e.setAttribute("href",r),e.removeAttribute("data-pending"),e.removeAttribute("title")}))}();

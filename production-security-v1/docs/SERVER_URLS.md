@@ -6,6 +6,9 @@
 
 > **Yalnız Server URL yetmez:** ana sayfada ayrıca `assets-base` ve `ronin-base` öznitelikleri Worker tabanına çevrilir (WIX_DEPLOYMENT §B). Tag Name ve diğer öznitelikler değişmez.
 
+> ### ⚠️ V1.2.2 GÜNCELLEME — `/v1/` → `/v2/`
+> V1.2.1 (`/v1/`) gerçek Wix'te görsel regresyona yol açtı (masaüstü Ronin kayıp, mobil Hizmetler bozuk — bkz. `VISUAL_REGRESSION_REPORT.md`). Düzeltme **`/v2/`** sürümüdür. Aşağıdaki tüm adreslerde **`/v1/` yerine `/v2/`** kullanın (ör. `.../workers.dev/v2/wix-global-shell-v1/...`). Yol şemasının geri kalanı aynıdır. `v1/` R2'de immutable olarak kalır (dokunulmaz); `v2/` ayrı yeni sürümdür. Önce `package/1n-production-assets-r2-v2.zip` R2'ye yüklenmeli ve Worker V1.2.2 deploy edilmeli.
+
 ## Bağımsız Header / Footer / WhatsApp
 ```
 https://1n-production-assets.app-309.workers.dev/v1/wix-global-shell-v1/n1-global-shell-v1-2.js

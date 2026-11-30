@@ -28,7 +28,7 @@ function Sha256Bytes([byte[]]$b) { $h=[System.Security.Cryptography.SHA256]::Cre
 
 Write-Host "== Gateway: $Base/$Ver"
 $ban = (Req "$Base/" @{}).content
-Chk ($ban -eq "1N DIGITAL MEDIA | Production Asset Gateway V1.2.1") "kök banner surumu"
+Chk ($ban -eq "1N DIGITAL MEDIA | Production Asset Gateway V1.2.2") "kök banner surumu"
 $H = @{ Origin = $Origin }
 
 # 1) Temel JS: 200 + MIME + CORS + ETag + nosniff

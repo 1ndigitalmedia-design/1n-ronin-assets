@@ -6,13 +6,16 @@ import { fileURLToPath } from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE,'../dist/test');
 const ROLLBACK_ROOT = path.resolve(HERE,'../dist/rollback-v22');
+const V2_ROOT = path.resolve(HERE,'../dist/v2');
 function diskPath(key){ // v1/<rel> → dist/test/<rel> ; rollback-v22/<rel> → dist/rollback-v22/<rel>
+  if (key.startsWith('v2/')) return path.join(V2_ROOT, key.slice(3));
   if (key.startsWith('v1/')) return path.join(ROOT, key.slice(3));
   if (key.startsWith('rollback-v22/')) return path.join(ROLLBACK_ROOT, key.slice('rollback-v22/'.length));
   return null;
 }
 // manifest.json shim (dist/test/manifest.json → key v1/manifest.json)
-function readKey(key){ if(key==='v1/manifest.json') return existsSync(path.join(ROOT,'manifest.json'))?readFileSync(path.join(ROOT,'manifest.json')):null;
+function readKey(key){ if(key==='v2/manifest.json') return existsSync(path.join(V2_ROOT,'manifest.json'))?readFileSync(path.join(V2_ROOT,'manifest.json')):null;
+  if(key==='v1/manifest.json') return existsSync(path.join(ROOT,'manifest.json'))?readFileSync(path.join(ROOT,'manifest.json')):null;
   if(key==='rollback-v22/manifest.json') return existsSync(path.join(ROLLBACK_ROOT,'manifest.json'))?readFileSync(path.join(ROLLBACK_ROOT,'manifest.json')):null;
   const p=diskPath(key); return p&&existsSync(p)&&statSync(p).isFile()?readFileSync(p):null; }
 function etagOf(buf){ return '"'+createHash('sha256').update(buf).digest('hex').slice(0,16)+'"'; }
@@ -98,7 +101,7 @@ function R2with(manifestBytesOrNull){ return { async head(k){ if(k.endsWith('/ma
   async get(k,o){ if(k.endsWith('/manifest.json')) return manifestBytesOrNull?{body:manifestBytesOrNull,httpEtag:'"m"',size:manifestBytesOrNull.length,async text(){return manifestBytesOrNull.toString('utf8');}}:null; return R2.get(k,o); } }; }
 
 // 23) Kök banner
-{ const r=await call(`${BASE}/`); const t=await r.text(); ok(r.status===200&&t==='1N DIGITAL MEDIA | Production Asset Gateway V1.2.1','kök banner metni'); ok(/no-store/.test(r.headers.get('cache-control')||''),'banner no-store'); }
+{ const r=await call(`${BASE}/`); const t=await r.text(); ok(r.status===200&&t==='1N DIGITAL MEDIA | Production Asset Gateway V1.2.2','kök banner metni'); ok(/no-store/.test(r.headers.get('cache-control')||''),'banner no-store'); }
 { const r=await call(`${BASE}/`,{method:'HEAD'}); ok(r.status===200&&(await r.arrayBuffer()).byteLength===0,'banner HEAD gövdesiz'); }
 
 // 24) rollback no-store + edge cache'e YAZILMAZ
@@ -129,5 +132,9 @@ function R2with(manifestBytesOrNull){ return { async head(k){ if(k.endsWith('/ma
   ok(r2.headers.get('access-control-allow-origin')==='https://www.reklam1n.com','ALLOW_ORIGIN: izinsiz → ilk izinli, yansıtmaz');
   // iki origin iki ayrı cache girişi (anahtar ?o= ile)
   ok(cacheStore.has(`${BASE}/v1/${P}?o=`+encodeURIComponent('https://www.reklam1n.com')),'ALLOW_ORIGIN: origin başına ayrı cache'); }
+
+// 30) v2 sürümü: Ronin Bx bin'leri + home m5 servis edilir
+{ const w=await freshWorker(); const r=await w.fetch(new Request(`${BASE}/v2/wix-v647/media/ronin-Bx-v67-a.bin`),envDefault,ctx); ok(r.status===200,'v2 Bx bin 200 (regresyon düzeltmesi)'); }
+{ const w=await freshWorker(); const r=await w.fetch(new Request(`${BASE}/v2/wix-home-v656/site/n1-home-m5.css`),envDefault,ctx); ok(r.status===200&&(r.headers.get('content-type')||'').includes('text/css'),'v2 home-m5.css 200'); }
 
 console.log(`WORKER TEST: ${pass} geçti, ${fail} kaldı`); if(fail){console.log('KALDI:',F);process.exit(1);}

@@ -43,3 +43,11 @@ Ana sayfa öznitelikleri (Worker geri dönüş): `assets-base`=`https://1n-produ
 
 ## 3. Yedek
 `scripts/backup.sh` (git bundle, geri yükleme doğrulandı). Private geçişi yalnız bu + Worker rollback-v22 doğrulandıktan ve **açık onayınızdan** sonra.
+
+
+---
+
+## V1.2.2 notu — geri dönüş hedefleri
+- **Birincil geri dönüş (değişmedi):** yukarıdaki jsDelivr @`f661795…` V2.2 adresleri — bugün çalışan, görsel regresyonsuz canlı sürüm. En güvenli geri dönüş budur.
+- **Worker `rollback-v22` sürümü:** V1.2.2 paketinde yeniden kuruldu ve artık Ronin **Bx/m** binary'lerini de içerir (eski rollback-v22'de bunlar eksikti; geri dönüşte masaüstü Ronin yine kaybolurdu — V1.2.2 ile giderildi). `ROLLBACK_ENABLED=1` ile açılır.
+- **`/v2/` zaten düzeltme sürümüdür**; `/v2/`'de sorun görülürse birincil jsDelivr geri dönüşüne (V2.2) dönün. `/v1/` görsel regresyonlu olduğu için geri dönüş hedefi DEĞİLDİR.

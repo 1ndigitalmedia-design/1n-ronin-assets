@@ -14,9 +14,10 @@ const args = process.argv.slice(2); const opt = (k, d) => { const i = args.index
 const RELEASE = opt('release', 'v1');
 const PROD_BASE = (opt('prod-base', 'https://assets.reklam1n.com/' + RELEASE)).replace(/\/$/, '');
 const DO_OBF = !args.includes('--no-obf');
+const CSS_LEVEL = parseInt(opt('css-level','2'),10);
 const MODE = opt('mode','prod'); // 'prod' | 'rollback' (rollback: minify/obf yok, ham V2.2)
 const DIST = path.join(HERE, '..', 'dist', RELEASE);
-const allow = JSON.parse(fs.readFileSync(path.join(HERE, 'allowlist.json'), 'utf8'));
+const allow = JSON.parse(fs.readFileSync(path.join(HERE, opt('allowlist','allowlist.json')), 'utf8'));
 // jsDelivr gh base → Production base (SHA düşürülür; yol korunur → tüm iç referanslar aynı sürümde çözülür)
 const GH_FULL = /https:\/\/cdn\.jsdelivr\.net\/gh\/1ndigitalmedia-design\/1n-ronin-assets@[0-9a-f]{7,40}\//g;   // A: tam literal @<sha>/
 const GH_BASE = /https:\/\/cdn\.jsdelivr\.net\/gh\/1ndigitalmedia-design\/1n-ronin-assets@(?![0-9a-f])/g;          // B: çıplak base (CDN + sha + '/yol' kurgusu)
@@ -26,6 +27,7 @@ function rewrite(code) { return code.replace(GH_FULL, PROD_BASE + '/').replace(G
 const OBF_SKIP = /gsap|vault|lodash|react|requirejs/i; // kritik/ağır olanlar yalnız minify (perf)
 const CRITICAL = /ronin|samurai-video|video-m5|floating|menu-close|n1-header|site-wix|global-shell|site-markup|career|n1-(kreatif|e-ticaret|sosyal|reklam|uiux|yapay|uygulama|kisaca|markalar|yasal)/i; // perf-kritik: agresif obf YOK
 const obfOptions = {
+  seed: 19470101,
   compact: true, controlFlowFlattening: false, deadCodeInjection: false,
   debugProtection: false, disableConsoleOutput: false, selfDefending: false,
   stringArray: true, stringArrayThreshold: 0.75, stringArrayEncoding: ['none'], rotateStringArray: true, stringArrayRotate: true,
@@ -69,7 +71,7 @@ for (const rel of allow.js) {
 }
 for (const rel of allow.css) {
   const src = fs.readFileSync(path.join(ROOT, rel), 'utf8'); const before = Buffer.byteLength(src);
-  const out = MODE === 'rollback' ? rewrite(src) : new CleanCSS({ level: 2 }).minify(rewrite(src)).styles;
+  const out = MODE === 'rollback' ? rewrite(src) : new CleanCSS({ level: CSS_LEVEL }).minify(rewrite(src)).styles;
   const dst = path.join(DIST, rel); fs.mkdirSync(path.dirname(dst), { recursive: true }); fs.writeFileSync(dst, out);
   const buf = Buffer.from(out); manifest.files[rel] = { sha256: createHash('sha256').update(buf).digest('hex'), ...sz(buf), tag: 'css-min' };
   report.push({ rel, before, after: buf.length, pct: Math.round((1 - buf.length / before) * 100), tag: 'css-min' });

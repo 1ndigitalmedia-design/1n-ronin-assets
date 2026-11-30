@@ -1,0 +1,16 @@
+{
+ "mode": "orig",
+ "w": 390,
+ "errs": [
+  "Failed to fetch",
+  "Failed to fetch"
+ ],
+ "r404": [],
+ "info": {
+  "hero": false,
+  "canvas": false,
+  "canvasPix": 0,
+  "sections": 10,
+  "bodyH": 14716
+ }
+}

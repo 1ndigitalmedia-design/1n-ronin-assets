@@ -1,5 +1,5 @@
 /**
- * 1N Production Asset Gateway V1.2.1 FINAL — Cloudflare Worker (R2 arkası)
+ * 1N Production Asset Gateway V1.2.2 FINAL — Cloudflare Worker (R2 arkası)
  * Doğrudan Cloudflare "Edit code" alanına yapıştırılabilir tek dosya.
  *
  * Binding (Settings → Variables):  R2 bucket binding: ASSETS_BUCKET → 1n-production-assets
@@ -8,7 +8,7 @@
  *
  * Yol şeması:
  *   GET /                          → sürüm banner'ı (düz metin)
- *   GET /v1/<yol>                  → R2 anahtarı v1/<yol>
+ *   GET /v1|/v2/<yol>              → R2 anahtarı <sürüm>/<yol>  (v2 = görsel regresyon düzeltmesi)
  *   GET /v1/<7-40hex-sha>/<yol>    → R2 anahtarı v1/<yol>   (sha normalize + manifest allowlist ile doğrulanır)
  *   GET /rollback-v22/<yol>        → yalnız ROLLBACK_ENABLED="1" iken; no-store, edge cache'e YAZILMAZ
  *
@@ -16,8 +16,8 @@
  *  - FAIL-CLOSED manifest: manifest.json yok/okunamaz/geçersizse (manifest.json'un kendisi hariç) TÜM erişim reddedilir.
  *  - rollback-v22: Cache-Control: no-store + edge cache bypass → ROLLBACK_ENABLED kaldırılınca yeni istekler tamamen kapanır.
  */
-const BANNER = '1N DIGITAL MEDIA | Production Asset Gateway V1.2.1';
-const VERSIONS = { 'v1': { immutable: true }, 'rollback-v22': { immutable: false, rollback: true } };
+const BANNER = '1N DIGITAL MEDIA | Production Asset Gateway V1.2.2';
+const VERSIONS = { 'v1': { immutable: true }, 'v2': { immutable: true }, 'rollback-v22': { immutable: false, rollback: true } };
 const SHA = /^[0-9a-f]{7,40}$/;
 const ALLOWED_EXT = new Set(['js','mjs','css','json','webp','png','jpg','jpeg','gif','svg','mp4','webm','bin','woff2','woff','ttf','ico','txt']);
 const MIME = {
